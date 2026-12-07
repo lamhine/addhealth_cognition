@@ -24,7 +24,7 @@ real_files <- c(
   w4_glucose = "Biomarker/W4/glu_a1c.xpt",     # Wave IV glucose and HbA1c
   wave5      = "Survey/W5/wave5.xpt",          # Wave V survey (head injury)
   wave6      = "Survey/W6/wave6.sas7bdat",     # Wave VI survey (birth year)
-  tmb        = "AddCAPS/accb1_6.sas7bdat",     # TODO in the SRW: find the TestMyBrain (C6...) file name
+  tmb        = "AddCAPS/accb1_6.sas7bdat",     # Wave VI Add CAPS TestMyBrain
   weights6   = "Weights/weights6.sas7bdat"     # Wave VI weights (longitudinal weight GSW1456)
 )
 
