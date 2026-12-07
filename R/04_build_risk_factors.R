@@ -105,7 +105,7 @@ risk <- raw |>
     # Depression: Wave V has 5 CES-D items (H5SS0A-E), each scored 0-3
     # (codes 1-4 minus 1); "happy" (H5SS0C) is reversed. Score range 0-15.
     # Cutoff 5 or more, as used for this Wave V scale by Graham & Fenelon
-    # (2023, J Health Soc Behav 64:370). Add Health's own documentation
+    # (2023, J Health Soc Behav, doi 10.1177/00221465221143768). Add Health's own documentation
     # (Dennis et al. 2026 user guide) reports the score only as continuous.
     cesd5 = (clean(H5SS0A) - 1) + (clean(H5SS0B) - 1) + (4 - clean(H5SS0C)) +
             (clean(H5SS0D) - 1) + (clean(H5SS0E) - 1),
