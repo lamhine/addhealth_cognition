@@ -40,7 +40,8 @@ if (length(all_missing) > 0) {
 
 # Columns that are carried along but not imputed and not used as predictors
 not_imputed <- c("AID", "weight", "cluster", "strata", "has_all_four",
-                 "any_quality_flag", "sample_w6", "cog_composite", "low_cog")
+                 "any_quality_flag", "sample_w6", "cog_composite", "low_cog",
+                 "in_exam", exam_measures)   # home exam: subsample only
 
 # Set up mice: start from its defaults, then switch off the columns above
 setup <- mice(analysis_data, maxit = 0, printFlag = FALSE)

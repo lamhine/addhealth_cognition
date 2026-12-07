@@ -4,8 +4,9 @@
 # Life stages used here (Add Health's own windows):
 #   childhood          ACEs, parent education and income (Wave I, retrospective)
 #   adolescence        Picture Vocabulary Test, AHPVT (Wave I, ages 12-19)
-#   early adulthood    education and the "midlife" Lancet factors (Wave IV, ages 24-32)
-#   midlife            social isolation (Wave V, ages 33-43; Wave VI as sensitivity)
+#   adulthood          education attained by Wave V
+#   midlife            the Lancet "midlife" factors and social isolation
+#                      (Wave V, ages 33-43, 5-7 years before the outcome)
 #   outcome            TestMyBrain composite (Wave VI, ages 39-51)
 #
 # All risk factors are coded 1 = exposed (the "bad" level), 0 = not exposed.
@@ -57,71 +58,61 @@ risk <- raw |>
     # --- Adolescent cognition (Wave I) -------------------------------------
     ahpvt = ifelse(AH_PVT >= 13 & AH_PVT <= 146, AH_PVT, NA),
 
-    # --- Early-life Lancet factor: less education (Wave IV) ----------------
-    # High school or less (H4ED2 codes 1-3)
-    less_educ = case_when(H4ED2 %in% 1:3 ~ 1, H4ED2 %in% 4:13 ~ 0),
+    # --- Early-life Lancet factor: less education (Wave V) -----------------
+    # High school diploma, GED or less (H5OD11 codes 1-4)
+    less_educ = case_when(H5OD11 %in% 1:4 ~ 1, H5OD11 %in% 5:16 ~ 0),
 
-    # --- "Midlife" Lancet factors (Wave IV, ages 24-32) --------------------
-    # Hypertension: measured stage 1 or 2 (H4BPCLS 3-4) OR ever told by a doctor
-    hypertension = any_yes(
-      case_when(H4BPCLS %in% 3:4 ~ 1, H4BPCLS %in% 1:2 ~ 0),
-      clean(H4ID5C, missing = c(6, 8))
-    ),
+    # --- Midlife Lancet factors (Wave V survey, ages 33-43) -----------------
+    # Self-report, so the whole Wave V sample is used. Measured versions from
+    # the Wave V home exam are a sensitivity analysis (further below).
 
-    # Obesity: measured BMI 30 or more (H4BMICLS 4-6)
-    obesity = case_when(H4BMICLS %in% 4:6 ~ 1, H4BMICLS %in% 1:3 ~ 0),
+    # Hypertension: ever told by a doctor you have high blood pressure (H5ID6C)
+    hypertension = case_when(H5ID6C == 1 ~ 1, H5ID6C == 0 ~ 0),
 
-    # High LDL: top three deciles. Wave IV lipids are released as deciles only,
-    # so this is a relative cutpoint, not the clinical 130 mg/dL.
-    high_ldl = case_when(LDL %in% 8:10 ~ 1, LDL %in% 1:7 ~ 0),
+    # Obesity: BMI 30 or more from self-reported height and weight
+    height_in = clean(H5ID2F, c(96, 98)) * 12 + clean(H5ID2I, c(96, 98)),
+    weight_lb = ifelse(H5ID3 >= 85 & H5ID3 <= 740, H5ID3, NA),
+    obesity   = as.numeric(703 * weight_lb / height_in^2 >= 30),
 
-    # Diabetes: HbA1c 6.5% or more (C_HBA1C = 3) OR ever told by a doctor
-    diabetes = any_yes(
-      case_when(C_HBA1C == 3 ~ 1, C_HBA1C %in% 1:2 ~ 0),
-      clean(H4ID5D, missing = c(6, 8))
-    ),
+    # High cholesterol: ever told by a doctor you have high cholesterol,
+    # lipids or triglycerides (H5ID6B). Note it includes triglycerides.
+    high_ldl = case_when(H5ID6B == 1 ~ 1, H5ID6B == 0 ~ 0),
 
-    # Current smoking: smoked on 1 or more of the past 30 days (H4TO5).
-    # Never smoked a whole cigarette (H4TO1 = 0) or legitimate skip (97)
-    # counts as not exposed.
-    smoking = case_when(
-      H4TO5 >= 1 & H4TO5 <= 30   ~ 1,
-      H4TO5 == 0 | H4TO5 == 97   ~ 0,
-      H4TO1 == 0                 ~ 0
-    ),
+    # Diabetes: ever told by a doctor you have diabetes (H5ID6D)
+    diabetes = case_when(H5ID6D == 1 ~ 1, H5ID6D == 0 ~ 0),
+
+    # Current smoking: smoked cigarettes on 1 or more of the past 30 days (H5TO2)
+    smoking = case_when(H5TO2 >= 1 & H5TO2 <= 30 ~ 1, H5TO2 == 0 ~ 0),
 
     # Excessive alcohol: more than 12 US drinks a week. The Commission's
     # cutoff is >21 UK units a week, which it equates to >12 US drinks
-    # (168 g of ethanol; Lancet 2024 summary and p 589).
-    # Drinking days per week from the frequency categories in H4TO35:
+    # (168 g of ethanol; Lancet 2024 p 589).
+    # Drinking days per week from the past-12-month categories in H5TO12:
     drink_days_per_week = case_when(
-      H4TO35 %in% c(0, 97) ~ 0,
-      H4TO35 == 1 ~ 1.5 / 52,       # 1-2 days in the past year
-      H4TO35 == 2 ~ 7.5 / 52,       # once a month or less (3-12 days)
-      H4TO35 == 3 ~ 2.5 * 12 / 52,  # 2-3 days a month
-      H4TO35 == 4 ~ 1.5,            # 1-2 days a week
-      H4TO35 == 5 ~ 4,              # 3-5 days a week
-      H4TO35 == 6 ~ 6.5             # every day or almost every day
+      H5TO12 %in% c(0, 97) ~ 0,     # none, or never drank (H5TO11 = 0)
+      H5TO12 == 1 ~ 1.5 / 52,       # 1-2 days in the past year
+      H5TO12 == 2 ~ 7.5 / 52,       # once a month or less (3-12 days)
+      H5TO12 == 3 ~ 2.5 * 12 / 52,  # 2-3 days a month
+      H5TO12 == 4 ~ 1.5,            # 1-2 days a week
+      H5TO12 == 5 ~ 4,              # 3-5 days a week
+      H5TO12 == 6 ~ 6.5             # every day or almost every day
     ),
-    drinks_per_day = case_when(H4TO36 >= 1 & H4TO36 <= 18 ~ H4TO36,
-                               H4TO36 == 97 ~ 0),
+    # Usual drinks per drinking day (H5TO14); 997 = skipped, no drinking
+    drinks_per_day = case_when(H5TO14 >= 0 & H5TO14 <= 90 ~ H5TO14,
+                               H5TO14 == 997 ~ 0),
     heavy_alcohol  = as.numeric(drink_days_per_week * drinks_per_day > 12),
 
-    # Depression: CES-D 10 score of 10 or more. Items H4MH18-H4MH27 scored 0-3;
-    # positively worded items (20, 24, 25) are reversed.
-    cesd = clean(H4MH18, c(6, 8)) + clean(H4MH19, c(6, 8)) +
-           (3 - clean(H4MH20, c(6, 8))) + clean(H4MH21, c(6, 8)) +
-           clean(H4MH22, c(6, 8)) + clean(H4MH23, c(6, 8)) +
-           (3 - clean(H4MH24, c(6, 8))) + (3 - clean(H4MH25, c(6, 8))) +
-           clean(H4MH26, c(6, 8)) + clean(H4MH27, c(6, 8)),
-    depression = as.numeric(cesd >= 10),
+    # Depression: Wave V has 5 CES-D items (H5SS0A-E), each scored 0-3
+    # (codes 1-4 minus 1); "happy" (H5SS0C) is reversed. Score range 0-15.
+    # Cutoff 5 or more = the same share of the maximum as 10 on the CES-D-10.
+    cesd5 = (clean(H5SS0A) - 1) + (clean(H5SS0B) - 1) + (4 - clean(H5SS0C)) +
+            (clean(H5SS0D) - 1) + (clean(H5SS0E) - 1),
+    depression = as.numeric(cesd5 >= 5),
 
     # Physical inactivity: fewer than 5 bouts of activity in the past 7 days,
-    # summed over H4DA2-H4DA8 (each item 0 to 7+).
-    activity_bouts = clean(H4DA2, c(96, 98)) + clean(H4DA3, c(96, 98)) +
-                     clean(H4DA4, c(96, 98)) + clean(H4DA5, c(96, 98)) +
-                     clean(H4DA6, c(96, 98)) + clean(H4DA7, c(96, 98)) +
-                     clean(H4DA8, c(96, 98)),
+    # summed over H5ID24-H5ID29 (each item 0 to 7+; same items as Wave IV).
+    activity_bouts = clean(H5ID24) + clean(H5ID25) + clean(H5ID26) +
+                     clean(H5ID27) + clean(H5ID28) + clean(H5ID29),
     inactive = as.numeric(activity_bouts < 5),
 
     # Social isolation, Wave V (primary; ages 33-43, before the Wave VI
@@ -151,23 +142,27 @@ risk <- raw |>
     # social isolation, so this is a separate sensitivity analysis.
     lonely_w6 = case_when(H6CC12C == 3 ~ 1, H6CC12C %in% 1:2 ~ 0),
 
-    # --- Reported descriptively only (rare at these ages) ------------------
-    hearing_trouble = case_when(H4ID17 %in% 4:6 ~ 1, H4ID17 %in% 1:3 ~ 0),
-    vision_loss     = any_yes(
-      case_when(H4ID15 %in% 4:5 ~ 1, H4ID15 %in% c(1:3, 7) ~ 0),
-      case_when(H4ID13 %in% 3:4 ~ 1, H4ID13 == 2 ~ 0)
-    ),
-    head_injury     = case_when(H5DA3A == 1 ~ 1, H5DA3A == 0 ~ 0)
+    # --- Reported descriptively only --------------------------------------
+    head_injury     = case_when(H5DA3A == 1 ~ 1, H5DA3A == 0 ~ 0),
+
+    # --- Measured in the Wave V home exam (sensitivity analysis) ----------
+    # About 5,400 respondents. Not imputed; analysed in the exam subsample only.
+    in_exam            = as.numeric(!is.na(H5HTENJC)),
+    hypertension_exam  = case_when(H5HTENJC == 1 ~ 1, H5HTENJC == 0 ~ 0),  # measured BP, meds, diagnosis
+    obesity_exam       = case_when(H5BMI >= 30 & H5BMI < 9000 ~ 1, H5BMI < 30 ~ 0),
+    high_ldl_exam      = case_when(H5LDL > 116 ~ 1, H5LDL <= 116 ~ 0),   # Lancet: > 3 mmol/L
+    diabetes_exam      = case_when(H5DIABJC == 1 ~ 1, H5DIABJC == 0 ~ 0)  # HbA1c, glucose, meds, diagnosis
   ) |>
   select(-hispanic, -n_races, -drink_days_per_week, -drinks_per_day,
-         -cesd, -activity_bouts)
+         -cesd5, -activity_bouts, -height_in, -weight_lb)
 
 # Lists used by the later scripts
 midlife_factors <- c("hypertension", "obesity", "high_ldl", "diabetes",
                      "smoking", "heavy_alcohol", "depression", "inactive",
                      "isolated")
-descriptive_only <- c("hearing_trouble", "vision_loss", "head_injury")
+descriptive_only <- c("head_injury")
 isolation_sensitivity <- c("isolated_w6", "lonely_w6")
+exam_measures <- c("hypertension_exam", "obesity_exam", "high_ldl_exam", "diabetes_exam")
 
 message("Risk factors built. Percent missing:")
 print(round(100 * colMeans(is.na(risk[c("less_educ", midlife_factors)])), 1))

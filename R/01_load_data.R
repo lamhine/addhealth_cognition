@@ -24,11 +24,13 @@ vars_needed <- c(
   "PC49E_2", "PC49E_3", "H1TO52",
   "PA20", "PB16", "H1SU6",
   "H4WP3", "H4WP9", "H4WP16", "H4WP30",
-  # Wave IV risk factors
-  "H4ED2", "H4BPCLS", "H4ID5C", "H4BMICLS", "LDL", "C_HBA1C", "H4ID5D",
-  "H4TO1", "H4TO5", "H4TO35", "H4TO36",
-  paste0("H4MH", 18:27), paste0("H4DA", 2:8),
-  "H4MH2", "H4ID17", "H4ID13", "H4ID15",
+  # Wave V risk factors (main survey): education, diagnoses, self-reported
+  # height and weight, smoking, alcohol, CES-D, physical activity
+  "H5OD11", "H5ID6B", "H5ID6C", "H5ID6D", "H5ID2F", "H5ID2I", "H5ID3",
+  "H5TO2", "H5TO12", "H5TO14",
+  paste0("H5SS0", c("A", "B", "C", "D", "E")), paste0("H5ID", 24:29),
+  # Wave V home exam (measured; sensitivity analysis)
+  "H5HTENJC", "H5BMI", "H5LDL", "H5DIABJC",
   # social isolation: Wave V (primary) and Wave VI (sensitivity), loneliness
   "H5SS1", "H5SS2", "H5SS6", "H6CC1", "H6CC2", "H6CC9", "H6CC12C",
   # Wave V head injury

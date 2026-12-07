@@ -27,7 +27,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | `R/01_load_data.R` | Reads the synthetic file, or reads and merges the SRW files on `AID`; keeps the variables used |
 | `R/02_build_aces.R` | Ten ACE components (Lam-Hine et al. 2023, Appendix B, with the mental-illness item corrected) |
 | `R/03_build_cognition.R` | TestMyBrain composite following Stebbins et al. 2026 |
-| `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave IV; social isolation from Wave V) |
+| `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave V survey; home-exam measures for a sensitivity analysis) |
 | `R/05_impute.R` | Multiple imputation (mice, predictive mean matching); ACE count summed after imputation |
 | `R/06_gcomp.R` | G-computation of attributable effects, survey bootstrap SEs, Rubin's rules |
 | `R/07_tables.R` | Table 1 (prevalence, small cells suppressed), Table 2 (estimates), figure |
@@ -50,7 +50,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | ACEs (primary) | age, sex, race and ethnicity, parent college degree, household income |
 | ACEs (sensitivity) | the above plus AHPVT |
 | Less education | the above plus ACE count and AHPVT |
-| Wave IV factors and Wave V isolation | the above plus ACE count, AHPVT and less education |
+| Wave V factors | the above plus ACE count, AHPVT and less education |
 
 AHPVT is left out of the primary ACE model because most ACEs happened before
 the Wave I test and can affect it.
@@ -68,8 +68,13 @@ the Wave I test and can affect it.
 
 * Age at Wave VI is approximated from birth year (`wave6_year` in `config.R`);
   replace with the constructed age file in the SRW.
-* High LDL uses the top three Wave IV deciles (Wave IV lipids are released as
-  deciles only), not a clinical cutpoint.
+* Midlife factors are Wave V self-reports (diagnoses, self-reported height and
+  weight, smoking, alcohol, 5-item CES-D, activity bouts) so the whole Wave V
+  sample is used. Measured BP, BMI, LDL and diabetes from the Wave V home exam
+  (~5,400) are a complete-case sensitivity analysis in that subsample, using
+  the longitudinal weight; swap in a home-exam weight if one exists.
+* Depression uses the 5-item Wave V CES-D with a cutoff of 5 (0-15 scale),
+  scaled from the usual 10 on the CES-D-10. Not a validated cutoff.
 * Social isolation uses a three-item index adapted from Steptoe's social
   isolation index (Wave V H5SS1, H5SS2, H5SS6; isolated = 2 or more). Wave VI
   isolation (H6CC1, H6CC2, H6CC9) and loneliness (H6CC12C = often) are

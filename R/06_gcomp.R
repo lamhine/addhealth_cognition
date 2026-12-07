@@ -24,7 +24,7 @@
 #                   primary model because ACEs before Wave I can affect it;
 #                   a sensitivity model adds it.
 #   education    -> baseline + ACE count + AHPVT
-#   Wave IV ones -> baseline + ACE count + AHPVT + education
+#   Wave V ones  -> baseline + ACE count + AHPVT + education
 #
 # Creates: `results`, one row per analysis.
 # =============================================================================
@@ -36,7 +36,7 @@ baseline <- c("age_w6", "male", "race_eth", "parent_college", "log_income")
 baseline <- setdiff(baseline, all_missing)   # see 05_impute.R
 
 # --- The list of analyses ----------------------------------------------------
-analyses <- bind_rows(
+analyses_main <- bind_rows(
   tibble(label = "ACEs 4+",            exposure = list("ace_4plus"), confounders = list(baseline)),
   tibble(label = "ACE count (per ACE)", exposure = list("ace_count"), confounders = list(baseline)),
   tibble(label = "ACEs 4+, adjusted for AHPVT",    exposure = list("ace_4plus"), confounders = list(c(baseline, "ahpvt"))),
@@ -103,7 +103,7 @@ rubin <- function(estimates, std_errors) {
 
 # --- Run everything ------------------------------------------------------------
 run_analyses <- function(outcome, keep = function(d) d$has_all_four,
-                         extra_confounders = NULL) {
+                         extra_confounders = NULL, analyses = analyses_main) {
   per_imputation <- list()
 
   for (i in seq_along(imputed)) {
@@ -163,4 +163,20 @@ results_qc   <- run_analyses("cog_composite",
                              extra_confounders = "sample_w6") |>
   mutate(outcome = "cog_composite (no quality flags, adjusted for sample)")
 
-results <- bind_rows(results_main, results_low, results_qc)
+message("Sensitivity: measured BP, BMI, LDL and diabetes, Wave V home exam subsample")
+# The exam measures are not imputed, so this uses exam participants with all
+# four measured. TODO in the SRW: swap in the Wave V biomarker weight if
+# Add Health provides one for the home exam subsample.
+analyses_exam <- tibble(
+  label       = c("Hypertension (measured)", "Obesity (measured)",
+                  "High LDL > 116 mg/dL (measured)", "Diabetes (measured)"),
+  exposure    = as.list(exam_measures),
+  confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))
+)
+results_exam <- run_analyses("cog_composite",
+                             keep = function(d) d$has_all_four & d$in_exam == 1 &
+                               complete.cases(d[exam_measures]),
+                             analyses = analyses_exam) |>
+  mutate(outcome = "cog_composite (Wave V home exam subsample)")
+
+results <- bind_rows(results_main, results_low, results_qc, results_exam)
