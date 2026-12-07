@@ -33,8 +33,8 @@ cluster_var <- "PSUSCID"   # school (primary sampling unit)
 strata_var  <- "REGION"    # region
 
 # --- Analysis settings -------------------------------------------------------
-n_imputations <- 20        # multiple imputations (use 2-3 when testing code)
-n_bootstrap   <- 200       # bootstrap replicate weights per imputation (use 20 when testing)
+n_imputations <- 2        # multiple imputations (use 2-3 when testing code)
+n_bootstrap   <- 10       # bootstrap replicate weights per imputation (use 20 when testing)
 seed          <- 20261207
 low_cog_cutoff <- 0.20     # "low performer" = bottom 20% of the composite
 
