@@ -1,0 +1,83 @@
+# Add Health: dementia risk factors and midlife cognition
+
+Population-attributable effects of the Lancet Commission (2024) dementia risk
+factors, with adverse childhood experiences (ACEs) as the primary exposure, on
+the Wave VI TestMyBrain cognition composite (ages 39-51).
+
+The code is developed on a **synthetic** Add Health file (made by the separate
+`addhealth` repository) and run unchanged on the restricted-use data in the UNC
+Secure Research Workspace (SRW). Only `config.R` changes between the two.
+
+## How to run
+
+1. Edit `config.R`: `data_mode`, file paths, and (for testing) small
+   `n_imputations` and `n_bootstrap`.
+2. In R, from this folder: `source("run_all.R")`.
+3. Results are written to `output/` as CSV and PNG.
+
+With 20 imputations and 200 bootstrap replicates, `06_gcomp.R` takes roughly
+half an hour. With 2 and 10 the whole pipeline runs in under a minute.
+
+## Scripts
+
+| Script | What it does |
+| --- | --- |
+| `config.R` | Paths, survey design variables, number of imputations and bootstrap replicates, small-cell threshold |
+| `R/00_helpers.R` | Three small helpers: clean missing codes, "any of these items is yes", suppress small counts |
+| `R/01_load_data.R` | Reads the synthetic file, or reads and merges the SRW files on `AID`; keeps the variables used |
+| `R/02_build_aces.R` | Ten ACE components (Lam-Hine et al. 2023, Appendix B, with the mental-illness item corrected) |
+| `R/03_build_cognition.R` | TestMyBrain composite following Stebbins et al. 2026 |
+| `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave IV) |
+| `R/05_impute.R` | Multiple imputation (mice, predictive mean matching); ACE count summed after imputation |
+| `R/06_gcomp.R` | G-computation of attributable effects, survey bootstrap SEs, Rubin's rules |
+| `R/07_tables.R` | Table 1 (prevalence, small cells suppressed), Table 2 (estimates), figure |
+
+## What the estimates mean
+
+* **Attributable mean difference** (`statistic = attributable`, outcome
+  `cog_composite`): E[Y] minus E[Y if nobody had the risk factor], in SD units
+  of the composite. Negative means removing the factor would raise mean
+  cognition. For `ACE count`, "nobody had the risk factor" means 0 ACEs.
+* **Population attributable fraction** (`statistic = attributable`, outcome
+  `low_cog`): share of "low performers" (bottom 20%) attributable to the factor.
+* **Coefficient**: the adjusted regression coefficient (mean difference for
+  `cog_composite`; log-odds for `low_cog`). For the ACE count it is per ACE.
+
+## Confounders by exposure
+
+| Exposure | Adjusted for |
+| --- | --- |
+| ACEs (primary) | age, sex, race and ethnicity, parent college degree, household income |
+| ACEs (sensitivity) | the above plus AHPVT |
+| Less education | the above plus ACE count and AHPVT |
+| Wave IV factors | the above plus ACE count, AHPVT and less education |
+
+AHPVT is left out of the primary ACE model because most ACEs happened before
+the Wave I test and can affect it.
+
+## Rules for the SRW
+
+* Only aggregate CSV and PNG leave the SRW, through the vetted email request.
+  No `.rds`, no model objects, no row-level output.
+* `min_cell` (11) suppresses small counts in Table 1. Check every file by eye
+  before requesting download.
+* Packages used: dplyr, haven, mice, survey, ggplot2. Check they are installed
+  under `X:\` before the first run; request any that are missing.
+
+## Known issues to check
+
+* Age at Wave VI is approximated from birth year (`wave6_year` in `config.R`);
+  replace with the constructed age file in the SRW.
+* `real_files` in `config.R` are placeholders taken from the Add Health
+  documentation inventory; confirm the names on M:.
+* High LDL uses the top three Wave IV deciles (Wave IV lipids are released as
+  deciles only), not a clinical cutpoint.
+* The synthetic data have known flaws that make some estimates odd (for example
+  98% "current smokers" and household income all coded refused). These are
+  generator problems, not analysis bugs; the numbers mean nothing.
+
+## References
+
+* Livingston G, et al. Lancet 2020; 396: 413-46, and Lancet 2024; 404: 572-628.
+* Stebbins RC, et al. J Gerontol B 2026; 81(S2): gbag159.
+* Lam-Hine T, et al. SSM - Population Health 2023; 24: 101524.

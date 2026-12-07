@@ -1,0 +1,12 @@
+# Never commit data or anything that could hold individual-level records
+*.rds
+*.RData
+*.rda
+*.xpt
+*.sas7bdat
+*.dta
+*.sav
+*.csv
+.Rhistory
+.Rproj.user/
+output/
