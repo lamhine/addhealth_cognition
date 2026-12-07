@@ -74,7 +74,8 @@ the Wave I test and can affect it.
   (~5,400) are a complete-case sensitivity analysis in that subsample, using
   the longitudinal weight; swap in a home-exam weight if one exists.
 * Depression uses the 5-item Wave V CES-D with a cutoff of 5 (0-15 scale),
-  scaled from the usual 10 on the CES-D-10. Not a validated cutoff.
+  following Graham & Fenelon (2023, JHSB). No clinically validated cutoff
+  exists for this item set.
 * Social isolation uses a three-item index adapted from Steptoe's social
   isolation index (Wave V H5SS1, H5SS2, H5SS6; isolated = 2 or more). Wave VI
   isolation (H6CC1, H6CC2, H6CC9) and loneliness (H6CC12C = often) are
