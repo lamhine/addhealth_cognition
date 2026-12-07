@@ -28,7 +28,9 @@ vars_needed <- c(
   "H4ED2", "H4BPCLS", "H4ID5C", "H4BMICLS", "LDL", "C_HBA1C", "H4ID5D",
   "H4TO1", "H4TO5", "H4TO35", "H4TO36",
   paste0("H4MH", 18:27), paste0("H4DA", 2:8),
-  "H4WS4", "H4MH2", "H4ID17", "H4ID13", "H4ID15",
+  "H4MH2", "H4ID17", "H4ID13", "H4ID15",
+  # social isolation: Wave V (primary) and Wave VI (sensitivity), loneliness
+  "H5SS1", "H5SS2", "H5SS6", "H6CC1", "H6CC2", "H6CC9", "H6CC12C",
   # Wave V head injury
   "H5DA3A",
   # Wave VI TestMyBrain primary scores and quality flags

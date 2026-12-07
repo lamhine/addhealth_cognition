@@ -21,7 +21,8 @@ design1 <- svydesign(ids = ~cluster, strata = ~strata, weights = ~weight,
                      nest = TRUE, data = d1)
 design1 <- subset(design1, has_all_four)
 
-factors_to_describe <- c("ace_4plus", "less_educ", midlife_factors, descriptive_only)
+factors_to_describe <- c("ace_4plus", "less_educ", midlife_factors,
+                         isolation_sensitivity, descriptive_only)
 
 table1 <- bind_rows(lapply(factors_to_describe, function(v) {
   in_sample <- d1$has_all_four

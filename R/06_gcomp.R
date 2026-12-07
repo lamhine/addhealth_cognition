@@ -44,7 +44,10 @@ analyses <- bind_rows(
   tibble(label = "Less education",     exposure = list("less_educ"), confounders = list(c(baseline, "ace_count", "ahpvt"))),
   tibble(label = midlife_factors,      exposure = as.list(midlife_factors),
          confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
-  tibble(label = "All Wave IV factors and education together",
+  tibble(label = c("Social isolation, Wave VI", "Loneliness, Wave VI"),
+         exposure = as.list(isolation_sensitivity),
+         confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
+  tibble(label = "All midlife factors and education together",
          exposure = list(c("less_educ", midlife_factors)),
          confounders = list(c(baseline, "ace_count", "ahpvt")))
 )

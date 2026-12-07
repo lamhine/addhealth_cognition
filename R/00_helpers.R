@@ -24,3 +24,10 @@ any_yes <- function(...) {
 suppress_small <- function(n, min_cell) {
   ifelse(n < min_cell, NA, n)
 }
+
+# Social isolation index: number of isolation indicators present, then
+# "isolated" = 2 or more. Missing if any indicator is missing.
+isolation_score <- function(low_gatherings, low_neighbors, few_friends) {
+  points <- low_gatherings + low_neighbors + few_friends
+  as.numeric(points >= 2)
+}

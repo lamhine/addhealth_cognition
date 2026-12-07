@@ -22,8 +22,8 @@ real_files <- c(
   wave4      = "Survey/W4/wave4.xpt",          # Wave IV in-home (includes measured BP and BMI)
   w4_lipids  = "Biomarker/W4/lipids.xpt",      # Wave IV lipids (deciles)
   w4_glucose = "Biomarker/W4/glu_a1c.xpt",     # Wave IV glucose and HbA1c
-  wave5      = "Survey/W5/wave5.xpt",          # Wave V survey (head injury)
-  wave6      = "Survey/W6/wave6.sas7bdat",     # Wave VI survey (birth year)
+  wave5      = "Survey/W5/wave5.xpt",          # Wave V survey (social isolation, head injury)
+  wave6      = "Survey/W6/wave6.sas7bdat",     # Wave VI survey (birth year, isolation, loneliness)
   tmb        = "AddCAPS/accb1_6.sas7bdat",     # Wave VI Add CAPS TestMyBrain
   weights6   = "Weights/weights6.sas7bdat"     # Wave VI weights (longitudinal weight GSW1456)
 )

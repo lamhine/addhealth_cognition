@@ -5,6 +5,7 @@
 #   childhood          ACEs, parent education and income (Wave I, retrospective)
 #   adolescence        Picture Vocabulary Test, AHPVT (Wave I, ages 12-19)
 #   early adulthood    education and the "midlife" Lancet factors (Wave IV, ages 24-32)
+#   midlife            social isolation (Wave V, ages 33-43; Wave VI as sensitivity)
 #   outcome            TestMyBrain composite (Wave VI, ages 39-51)
 #
 # All risk factors are coded 1 = exposed (the "bad" level), 0 = not exposed.
@@ -89,8 +90,9 @@ risk <- raw |>
       H4TO1 == 0                 ~ 0
     ),
 
-    # Excessive alcohol: more than 14 US drinks a week, which is about the
-    # Commission's 21 UK units (1 US drink = 1.5 units, Lancet 2020 p 427).
+    # Excessive alcohol: more than 12 US drinks a week. The Commission's
+    # cutoff is >21 UK units a week, which it equates to >12 US drinks
+    # (168 g of ethanol; Lancet 2024 summary and p 589).
     # Drinking days per week from the frequency categories in H4TO35:
     drink_days_per_week = case_when(
       H4TO35 %in% c(0, 97) ~ 0,
@@ -103,7 +105,7 @@ risk <- raw |>
     ),
     drinks_per_day = case_when(H4TO36 >= 1 & H4TO36 <= 18 ~ H4TO36,
                                H4TO36 == 97 ~ 0),
-    heavy_alcohol  = as.numeric(drink_days_per_week * drinks_per_day > 14),
+    heavy_alcohol  = as.numeric(drink_days_per_week * drinks_per_day > 12),
 
     # Depression: CES-D 10 score of 10 or more. Items H4MH18-H4MH27 scored 0-3;
     # positively worded items (20, 24, 25) are reversed.
@@ -122,8 +124,32 @@ risk <- raw |>
                      clean(H4DA8, c(96, 98)),
     inactive = as.numeric(activity_bouts < 5),
 
-    # Social isolation: no close friends (H4WS4 = 1)
-    isolated = case_when(H4WS4 == 1 ~ 1, H4WS4 %in% 2:5 ~ 0),
+    # Social isolation, Wave V (primary; ages 33-43, before the Wave VI
+    # cognitive tests). Adapted from the Steptoe social isolation index:
+    # one point for each of
+    #   - gets together socially less than once a month (H5SS1 = 1-4)
+    #   - hardly ever gets together with neighbors      (H5SS2 = 1)
+    #   - 2 or fewer close friends                      (H5SS6 = 1-2)
+    # and "isolated" = 2 or more points.
+    isolated = isolation_score(
+      low_gatherings = case_when(H5SS1 %in% 1:4 ~ 1, H5SS1 %in% 5:7 ~ 0),
+      low_neighbors  = case_when(H5SS2 == 1 ~ 1, H5SS2 %in% 2:5 ~ 0),
+      few_friends    = case_when(H5SS6 %in% 1:2 ~ 1, H5SS6 %in% 3:5 ~ 0)
+    ),
+
+    # Same index from the same questions at Wave VI (sensitivity analysis).
+    # Measured at the same interview as cognition, so reverse causation is
+    # possible.
+    isolated_w6 = isolation_score(
+      low_gatherings = case_when(H6CC1 %in% 1:4 ~ 1, H6CC1 %in% 5:7 ~ 0),
+      low_neighbors  = case_when(H6CC2 == 1 ~ 1, H6CC2 %in% 2:5 ~ 0),
+      few_friends    = case_when(H6CC9 %in% 1:2 ~ 1, H6CC9 %in% 3:5 ~ 0)
+    ),
+
+    # Loneliness (feeling isolated), Wave VI: "often" (H6CC12C = 3).
+    # The Commission treats loneliness as related to but distinct from
+    # social isolation, so this is a separate sensitivity analysis.
+    lonely_w6 = case_when(H6CC12C == 3 ~ 1, H6CC12C %in% 1:2 ~ 0),
 
     # --- Reported descriptively only (rare at these ages) ------------------
     hearing_trouble = case_when(H4ID17 %in% 4:6 ~ 1, H4ID17 %in% 1:3 ~ 0),
@@ -141,6 +167,7 @@ midlife_factors <- c("hypertension", "obesity", "high_ldl", "diabetes",
                      "smoking", "heavy_alcohol", "depression", "inactive",
                      "isolated")
 descriptive_only <- c("hearing_trouble", "vision_loss", "head_injury")
+isolation_sensitivity <- c("isolated_w6", "lonely_w6")
 
 message("Risk factors built. Percent missing:")
 print(round(100 * colMeans(is.na(risk[c("less_educ", midlife_factors)])), 1))
