@@ -45,10 +45,17 @@ if (data_mode == "synthetic") {
   # Read each restricted-use file and merge them on AID.
   read_one <- function(file) {
     path <- file.path(real_data_dir, file)
-    d <- if (grepl("\\.xpt$", file)) haven::read_xpt(path) else haven::read_sas(path)
+    # col_select reads only the columns we need (allwave1.xpt alone is ~470 MB).
+    # Add Health files are mostly upper case, but some use lower case names.
+    # matches() ignores upper/lower case by default.
+    pattern <- paste0("^(", paste(vars_needed, collapse = "|"), ")$")
+    d <- if (grepl("\\.xpt$", file)) {
+      haven::read_xpt(path, col_select = tidyselect::matches(pattern))
+    } else {
+      haven::read_sas(path, col_select = tidyselect::matches(pattern))
+    }
     names(d) <- toupper(names(d))
-    keep <- intersect(names(d), vars_needed)
-    d[, unique(c("AID", keep))]
+    d
   }
   raw <- read_one(real_files[1])
   for (f in real_files[-1]) {

@@ -13,18 +13,19 @@ data_mode <- "synthetic"   # "synthetic" or "real"
 synthetic_file <- "../addhealth/03_synthetic/synthetic_addhealth.rds"
 
 # --- Real data (SRW): one file per data set, merged on AID -------------------
-# TODO in the SRW: check each path and file name against M:\AddHealth\Data\Standard
+# Paths are relative to real_data_dir. Folder layout checked against the SRW
+# file listing (2026-12-07): Waves I-V are SAS transport (.xpt), Wave VI is .sas7bdat.
 real_data_dir <- "M:/AddHealth/Data/Standard"
 real_files <- c(
-  wave1      = "allwave1.xpt",        # Wave I in-home + parent questionnaire + AHPVT
-  wave3      = "wave3.xpt",           # Wave III in-home (childhood maltreatment)
-  wave4      = "wave4.xpt",           # Wave IV in-home (includes measured BP and BMI)
-  w4_lipids  = "lipids.xpt",          # Wave IV lipids (deciles)
-  w4_glucose = "glu_a1c.xpt",         # Wave IV glucose and HbA1c
-  wave5      = "wave5.xpt",           # Wave V survey (head injury)
-  wave6      = "wave6.sas7bdat",      # Wave VI survey (birth year)
-  tmb        = "accb1_6.sas7bdat",    # Wave VI Add CAPS TestMyBrain
-  weights6   = "weights6.sas7bdat"    # Wave VI weights (longitudinal weight GSW1456)
+  wave1      = "Survey/W1/allwave1.xpt",       # Wave I in-home + parent questionnaire + AHPVT
+  wave3      = "Survey/W3/wave3.xpt",          # Wave III in-home (childhood maltreatment)
+  wave4      = "Survey/W4/wave4.xpt",          # Wave IV in-home (includes measured BP and BMI)
+  w4_lipids  = "Biomarker/W4/lipids.xpt",      # Wave IV lipids (deciles)
+  w4_glucose = "Biomarker/W4/glu_a1c.xpt",     # Wave IV glucose and HbA1c
+  wave5      = "Survey/W5/wave5.xpt",          # Wave V survey (head injury)
+  wave6      = "Survey/W6/wave6.sas7bdat",     # Wave VI survey (birth year)
+  tmb        = "AddCAPS/accb1_6.sas7bdat",     # TODO in the SRW: find the TestMyBrain (C6...) file name
+  weights6   = "Weights/weights6.sas7bdat"     # Wave VI weights (longitudinal weight GSW1456)
 )
 
 # --- Survey design -----------------------------------------------------------
