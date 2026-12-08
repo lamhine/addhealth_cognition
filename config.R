@@ -26,7 +26,7 @@ real_files <- c(
   w5_lipids  = "Biomarker/W5/blipids5.xpt",    # Wave V home exam: LDL (mg/dL)
   w5_glucose = "Biomarker/W5/bglua1c5.xpt",    # Wave V home exam: diabetes
   wave6      = "Survey/W6/wave6.sas7bdat",     # Wave VI survey (birth year, isolation, loneliness)
-  tmb        = "AddCAPS/accb1_6.sas7bdat",     # Wave VI Add CAPS TestMyBrain
+  tmb        = "AddCAPS/W6/accb1_6.sas7bdat",  # Wave VI Add CAPS TestMyBrain
   weights6   = "Weights/weights6.sas7bdat"     # Wave VI weights (longitudinal weight GSW1456)
 )
 
