@@ -10,3 +10,16 @@
 .Rhistory
 .Rproj.user/
 output/
+
+# Results: real results never go in git (they come out of the SRW by vetted
+# download only). The synthetic result CSVs are kept so the manuscript
+# renders straight after cloning.
+results/real/
+results/**/*.png
+!results/synthetic/
+!results/synthetic/*.csv
+
+# Rendered manuscript
+manuscript/*.docx
+manuscript/*_files/
+manuscript/.quarto/

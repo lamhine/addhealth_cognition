@@ -13,7 +13,8 @@ Secure Research Workspace (SRW). Only `config.R` changes between the two.
 1. Edit `config.R`: `data_mode`, file paths, and (for testing) small
    `n_imputations` and `n_bootstrap`.
 2. In R, from this folder: `source("run_all.R")`.
-3. Results are written to `output/` as CSV and PNG.
+3. Results are written to `results/<data_mode>/` (`results/synthetic/` or
+   `results/real/`): six aggregate CSV files plus two PNG figures to check.
 
 With 20 imputations and 200 bootstrap replicates, `06_gcomp.R` takes roughly
 half an hour. With 2 and 10 the whole pipeline runs in under a minute.
@@ -31,7 +32,11 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave V survey; home-exam measures for a sensitivity analysis) |
 | `R/05_impute.R` | Multiple imputation (mice, predictive mean matching); ACE count summed after imputation |
 | `R/06_gcomp.R` | G-computation of attributable effects, survey bootstrap SEs, Rubin's rules |
-| `R/07_tables.R` | Prevalence by race and ethnicity (small cells suppressed), attributable estimates overall and by race and ethnicity, two figures grouped by life-course stage; mean cognition (composite and each test) and % in the lowest 20% by race and ethnicity |
+| `R/07_results.R` | Writes the six aggregate result CSV files (small cells suppressed): run information, sample characteristics, risk factor prevalence, cognition by group, attributable estimates, missing data |
+| `R/08_figures.R` | Draws Figures 1 and 2 from those CSV files, so they can be checked in the SRW |
+| `R/plot_functions.R` | The two figure functions, shared by `08_figures.R` and the manuscript |
+| `manuscript/paper.qmd` | Quarto manuscript: Tables 1-2, Figures 1-2 and supplementary tables, built only from the result CSV files |
+| `manuscript/table_functions.R` | Number formatting and the wide table layout used by the manuscript |
 
 ## What the estimates mean
 
@@ -105,3 +110,41 @@ the Wave I test and can affect it.
 * Livingston G, et al. Lancet 2020; 396: 413-46, and Lancet 2024; 404: 572-628.
 * Stebbins RC, et al. J Gerontol B 2026; 81(S2): gbag159.
 * Lam-Hine T, et al. SSM - Population Health 2023; 24: 101524.
+
+## From the SRW to the manuscript
+
+The manuscript never touches individual-level data. It reads only the six
+CSV files in `results/<data_mode>/`.
+
+1. In the SRW: `source("run_all.R")` with `data_mode <- "real"`. Check every
+   file in `results/real/` (and the two PNGs) by eye.
+2. Copy the six CSV files (`run_info.csv`, `sample_characteristics.csv`,
+   `risk_factor_prevalence.csv`, `cognition_by_group.csv`,
+   `attributable_estimates.csv`, `missing_data.csv`) into a
+   `request for download yyyy-mm-dd` folder and request download as usual.
+3. On your laptop: put the vetted files in `results/real/` (ignored by git,
+   so they never reach GitHub).
+4. Render: in a terminal, from this folder,
+   `quarto render manuscript/paper.qmd -P data_mode:real`
+   (or without `-P ...` for the synthetic version, which is marked as fake).
+   The output is `manuscript/paper.docx`.
+
+After any new SRW run, repeat steps 2-4: the tables and figures update
+themselves. `run_info.csv` records the date, settings and sample size of the
+run, and the manuscript prints them at the top.
+
+Which numbers go where (no table repeats a figure):
+
+| Main text | Contents | Exact numbers |
+| --- | --- | --- |
+| Table 1 | Sample characteristics by race and ethnicity | |
+| Table 2 | Prevalence of each risk factor by race and ethnicity | |
+| Figure 1 | Mean cognition (composite and 4 tests) by race and ethnicity | Table S1 |
+| Figure 2 | Attributable mean difference by life-course stage and race and ethnicity | Table S2 |
+
+Supplement: S3 PAF for scoring in the lowest 20%; S4 adjusted mean
+differences (exposed vs unexposed); S5 sensitivity analyses; S6 prevalence of
+the sensitivity measures; S7 missing data.
+
+Needs on the laptop: Quarto (1.6 or later, for the landscape pages) and the R
+packages dplyr, tidyr, ggplot2, gtable, stringr and flextable.

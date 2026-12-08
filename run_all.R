@@ -14,4 +14,5 @@ source("R/03_build_cognition.R")  # -> cognition
 source("R/04_build_risk_factors.R") # -> risk
 source("R/05_impute.R")           # -> imputed
 source("R/06_gcomp.R")            # -> results
-source("R/07_tables.R")           # -> output/*.csv, output/*.png
+source("R/07_results.R")          # -> results/<data_mode>/*.csv
+source("R/08_figures.R")          # -> results/<data_mode>/*.png (to check)

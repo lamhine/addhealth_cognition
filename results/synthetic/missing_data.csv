@@ -1,0 +1,18 @@
+"measure_set","stage","key","risk_factor","label_order","pct_missing"
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,0.048
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,0.192
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,0.176
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,0.16
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,0.048
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,1.504
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,0.032
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,0.816
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,6.752
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,1.984
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,1.408
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,54.416
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,54.608
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,55.84
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,53.68
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,2.784
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,1.376

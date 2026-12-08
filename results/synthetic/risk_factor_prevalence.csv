@@ -1,0 +1,127 @@
+"measure_set","stage","key","risk_factor","label_order","group","n_exposed","n_unexposed","weighted_pct","lower_95","upper_95"
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"All participants",1258,4992,19.9954,18.8922,21.0986
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Hispanic",219,861,20.9045,18.2674,23.5415
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Non-Hispanic AIAN or other race",109,500,17.7575,14.3751,21.14
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Non-Hispanic Asian",70,297,16.8059,12.5157,21.0961
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Non-Hispanic Black",223,805,22.5542,19.4627,25.6458
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Non-Hispanic Multiracial",45,226,16.634,11.3117,21.9563
+"main","Adverse childhood experiences (Waves I, III and IV)","ace_4plus","ACEs (4 or more of 10)",2,"Non-Hispanic White",592,2303,19.9211,18.2886,21.5536
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"All participants",1081,5169,17.7972,16.6105,18.9839
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Hispanic",197,883,18.4324,15.6572,21.2076
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Non-Hispanic AIAN or other race",106,503,18.4203,14.6158,22.2247
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Non-Hispanic Asian",55,312,14.9021,10.5175,19.2867
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Non-Hispanic Black",185,843,18.6413,15.6986,21.5841
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Non-Hispanic Multiracial",44,227,17.9645,11.7257,24.2032
+"main","Education (Wave V, ages 33-43)","less_educ","Less education (high school diploma, GED or less)",6,"Non-Hispanic White",494,2401,17.4904,15.7565,19.2243
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"All participants",1129,5121,18.2627,17.1573,19.368
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Hispanic",175,905,15.4259,12.8928,17.959
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Non-Hispanic AIAN or other race",109,500,18.4417,14.8504,22.0331
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Non-Hispanic Asian",75,292,21.603,16.8661,26.3399
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Non-Hispanic Black",186,842,17.773,14.9737,20.5723
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Non-Hispanic Multiracial",49,222,17.3026,12.3038,22.3014
+"main","Midlife risk factors (Wave V, ages 33-43)","hypertension","Hypertension (self-reported diagnosis)",7,"Non-Hispanic White",535,2360,19.0965,17.3727,20.8202
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"All participants",2928,3322,47.1155,45.7139,48.5172
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Hispanic",513,567,47.4429,43.9134,50.9723
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Non-Hispanic AIAN or other race",298,311,48.9873,44.6329,53.3417
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Non-Hispanic Asian",168,199,44.9067,38.4227,51.3908
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Non-Hispanic Black",476,552,47.5719,44.1239,51.02
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Non-Hispanic Multiracial",122,149,46.1439,39.0744,53.2134
+"main","Midlife risk factors (Wave V, ages 33-43)","obesity","Obesity (BMI 30 or more, self-reported height and weight)",8,"Non-Hispanic White",1351,1544,46.8189,44.651,48.9869
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"All participants",1062,5188,16.5293,15.4762,17.5824
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Hispanic",180,900,15.9314,13.3551,18.5076
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Non-Hispanic AIAN or other race",105,504,18.9109,15.091,22.7308
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Non-Hispanic Asian",62,305,17.3976,12.6626,22.1326
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Non-Hispanic Black",176,852,15.7869,13.2204,18.3534
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Non-Hispanic Multiracial",53,218,16.1208,11.6863,20.5552
+"main","Midlife risk factors (Wave V, ages 33-43)","high_ldl","High cholesterol (self-reported diagnosis)",9,"Non-Hispanic White",486,2409,16.4494,14.9226,17.9762
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"All participants",390,5860,6.1321,5.464,6.8002
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Hispanic",60,1020,5.0246,3.6476,6.4016
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Non-Hispanic AIAN or other race",41,568,6.4176,4.362,8.4732
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Non-Hispanic Asian",19,348,4.3482,2.185,6.5115
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Non-Hispanic Black",76,952,8.1793,6.1925,10.1661
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Non-Hispanic Multiracial",22,249,7.329,4.1495,10.5084
+"main","Midlife risk factors (Wave V, ages 33-43)","diabetes","Diabetes (self-reported diagnosis)",10,"Non-Hispanic White",172,2723,5.8613,4.8637,6.8588
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"All participants",2321,3929,36.6013,35.2602,37.9423
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Hispanic",366,714,34.2239,30.9516,37.4962
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Non-Hispanic AIAN or other race",245,364,40.2499,35.6974,44.8024
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Non-Hispanic Asian",143,224,38.928,33.3318,44.5243
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Non-Hispanic Black",383,645,34.5226,31.211,37.8342
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Non-Hispanic Multiracial",86,185,31.5454,25.6827,37.408
+"main","Midlife risk factors (Wave V, ages 33-43)","smoking","Smoking (any cigarettes in the past 30 days)",11,"Non-Hispanic White",1098,1797,37.6289,35.5823,39.6756
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"All participants",421,5829,6.5422,5.826,7.2584
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Hispanic",73,1007,6.4264,4.9081,7.9447
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Non-Hispanic AIAN or other race",42,567,6.7444,4.4685,9.0202
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Non-Hispanic Asian",31,336,8.5827,5.2526,11.9129
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Non-Hispanic Black",76,952,7.2736,5.49,9.0573
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Non-Hispanic Multiracial",15,256,5.6065,2.4009,8.8121
+"main","Midlife risk factors (Wave V, ages 33-43)","heavy_alcohol","Excessive alcohol (more than 12 US drinks a week)",12,"Non-Hispanic White",184,2711,6.1012,5.1022,7.1002
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"All participants",844,5406,13.6085,12.5851,14.6318
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Hispanic",150,930,13.9506,11.455,16.4461
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Non-Hispanic AIAN or other race",79,530,13.9499,10.5526,17.3471
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Non-Hispanic Asian",45,322,11.5117,7.7748,15.2486
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Non-Hispanic Black",123,905,12.7742,10.2182,15.3303
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Non-Hispanic Multiracial",30,241,8.2128,5.171,11.2545
+"main","Midlife risk factors (Wave V, ages 33-43)","depression","Depressive symptoms (CES-D-5 score 5 or more)",13,"Non-Hispanic White",417,2478,14.4773,12.8882,16.0663
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"All participants",2091,4159,33.5811,32.1842,34.9781
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Hispanic",360,720,33.7957,30.4475,37.1438
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Non-Hispanic AIAN or other race",210,399,33.7844,29.1809,38.388
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Non-Hispanic Asian",135,232,34.3634,29.0587,39.668
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Non-Hispanic Black",339,689,31.8105,28.4313,35.1897
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Non-Hispanic Multiracial",113,158,43.5856,36.5053,50.6658
+"main","Midlife risk factors (Wave V, ages 33-43)","inactive","Physical inactivity (fewer than 5 activity bouts a week)",14,"Non-Hispanic White",934,1961,33.084,31.0879,35.08
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"All participants",2299,3951,36.93,35.5418,38.3182
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Hispanic",399,681,37.7817,34.2058,41.3577
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Non-Hispanic AIAN or other race",229,380,38.7456,34.2743,43.2169
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Non-Hispanic Asian",141,226,40.124,34.1641,46.0839
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Non-Hispanic Black",362,666,35.2829,31.7242,38.8417
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Non-Hispanic Multiracial",88,183,29.5688,23.3224,35.8151
+"main","Midlife risk factors (Wave V, ages 33-43)","isolated","Social isolation (2 or more of 3 indicators)",15,"Non-Hispanic White",1080,1815,37.0977,34.9888,39.2067
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"All participants",490,5760,8.1655,7.3373,8.9938
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Hispanic",98,982,9.3284,7.3639,11.2928
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Non-Hispanic AIAN or other race",42,567,7.8207,5.0349,10.6066
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Non-Hispanic Asian",28,339,8.0676,4.9812,11.1541
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Non-Hispanic Black",83,945,9.0348,6.8395,11.2302
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Non-Hispanic Multiracial",18,253,6.7503,3.4864,10.0141
+"descriptive","Midlife risk factors (Wave V, ages 33-43)","head_injury","Head injury (ever, with loss of consciousness)",16,"Non-Hispanic White",221,2674,7.6399,6.4659,8.8139
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"All participants",833,2016,29.3372,27.4842,31.1902
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Hispanic",147,343,31.6162,26.4617,36.7706
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Non-Hispanic AIAN or other race",100,179,36.5301,29.6589,43.4013
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Non-Hispanic Asian",42,114,27.5459,19.5285,35.5632
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Non-Hispanic Black",127,345,26.7138,21.9129,31.5148
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Non-Hispanic Multiracial",37,80,33.0101,22.6262,43.394
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","hypertension_exam","Hypertension (measured BP, medication or diagnosis)",17,"Non-Hispanic White",380,955,27.9057,25.39,30.4215
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"All participants",1458,1379,51.3084,49.1057,53.5111
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Hispanic",260,241,52.6319,47.6063,57.6575
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Non-Hispanic AIAN or other race",148,118,58.7437,51.8261,65.6614
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Non-Hispanic Asian",77,85,46.653,37.2263,56.0798
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Non-Hispanic Black",224,242,46.5171,40.9949,52.0392
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Non-Hispanic Multiracial",66,65,51.6507,41.0245,62.277
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","obesity_exam","Obesity (measured BMI 30 or more)",18,"Non-Hispanic White",683,628,51.6616,48.5705,54.7528
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"All participants",1007,1753,36.789,34.4732,39.1047
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Hispanic",199,305,39.6539,34.8148,44.493
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Non-Hispanic AIAN or other race",84,170,32.4572,25.7126,39.2019
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Non-Hispanic Asian",55,107,38.8414,29.6434,48.0394
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Non-Hispanic Black",161,295,35.6253,30.009,41.2417
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Non-Hispanic Multiracial",47,83,31.239,22.2755,40.2026
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","high_ldl_exam","High LDL cholesterol (measured, above 116 mg/dL)",19,"Non-Hispanic White",461,793,37.1998,33.8427,40.5569
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"All participants",223,2672,8.0468,6.9086,9.1849
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Hispanic",37,469,7.4986,4.9067,10.0905
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Non-Hispanic AIAN or other race",28,242,12.2486,7.6652,16.8321
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Non-Hispanic Asian",19,152,14.9938,7.6852,22.3024
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Non-Hispanic Black",36,433,7.5869,4.8526,10.3212
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Non-Hispanic Multiracial",,,,,
+"sensitivity","Midlife risk factors, measured (Wave V home exam, ages 33-43)","diabetes_exam","Diabetes (HbA1c, glucose, medication or diagnosis)",20,"Non-Hispanic White",94,1257,6.8761,5.4034,8.3488
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"All participants",2561,3689,41.3138,39.9409,42.6868
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Hispanic",431,649,40.0558,36.8951,43.2164
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Non-Hispanic AIAN or other race",258,351,44.2151,39.7897,48.6406
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Non-Hispanic Asian",143,224,39.6893,33.9376,45.441
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Non-Hispanic Black",429,599,42.2257,38.7375,45.7139
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Non-Hispanic Multiracial",110,161,37.5577,30.9852,44.1302
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","isolated_w6","Social isolation (2 or more of 3 indicators)",21,"Non-Hispanic White",1190,1705,41.3995,39.4673,43.3317
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"All participants",787,5463,12.3233,11.3565,13.2901
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Hispanic",135,945,12.2228,10.082,14.3636
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Non-Hispanic AIAN or other race",62,547,9.9626,7.3145,12.6107
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Non-Hispanic Asian",42,325,12.4197,8.1159,16.7236
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Non-Hispanic Black",129,899,12.5113,10.2431,14.7795
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Non-Hispanic Multiracial",34,237,12.2253,7.5855,16.8652
+"sensitivity","Sensitivity: Wave VI measures (ages 39-51)","lonely_w6","Loneliness (feels isolated often)",22,"Non-Hispanic White",385,2510,12.776,11.2749,14.277

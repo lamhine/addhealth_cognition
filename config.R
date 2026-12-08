@@ -48,5 +48,5 @@ wave6_year <- 2023
 # --- Output ------------------------------------------------------------------
 # Only aggregate CSV and PNG files are written here. Never write .rds or model
 # objects to this folder: they hold individual-level data and cannot leave the SRW.
-out_dir  <- "output"
+out_dir  <- file.path("results", data_mode)   # results/synthetic or results/real
 min_cell <- 11             # suppress any count below this in released tables
