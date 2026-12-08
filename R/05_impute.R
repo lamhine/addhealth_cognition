@@ -23,7 +23,9 @@ analysis_data <- risk |>
             by = "AID") |>
   filter(!is.na(weight), weight > 0,              # took part in Waves I, IV, V, VI
          !is.na(cluster), !is.na(strata)) |>      # design variables needed for SEs
-  mutate(race_eth = factor(race_eth))
+  mutate(race_eth = factor(race_eth, levels = c(
+    "Non-Hispanic White", "Non-Hispanic Black", "Hispanic", "Non-Hispanic Asian",
+    "Non-Hispanic AIAN or other race", "Non-Hispanic Multiracial")))
 
 message("Imputation sample: ", nrow(analysis_data), " respondents, of whom ",
         sum(analysis_data$has_all_four), " have the outcome.")

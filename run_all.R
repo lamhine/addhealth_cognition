@@ -7,6 +7,7 @@
 
 source("config.R")
 source("R/00_helpers.R")
+source("R/00_labels.R")
 source("R/01_load_data.R")        # -> raw
 source("R/02_build_aces.R")       # -> aces
 source("R/03_build_cognition.R")  # -> cognition

@@ -36,19 +36,18 @@ baseline <- c("age_w6", "male", "race_eth", "parent_college", "log_income")
 baseline <- setdiff(baseline, all_missing)   # see 05_impute.R
 
 # --- The list of analyses ----------------------------------------------------
+# `key` links each analysis to its readable label in R/00_labels.R.
 analyses_main <- bind_rows(
-  tibble(label = "ACEs 4+",            exposure = list("ace_4plus"), confounders = list(baseline)),
-  tibble(label = "ACE count (per ACE)", exposure = list("ace_count"), confounders = list(baseline)),
-  tibble(label = "ACEs 4+, adjusted for AHPVT",    exposure = list("ace_4plus"), confounders = list(c(baseline, "ahpvt"))),
-  tibble(label = "ACE count, adjusted for AHPVT",  exposure = list("ace_count"), confounders = list(c(baseline, "ahpvt"))),
-  tibble(label = "Less education",     exposure = list("less_educ"), confounders = list(c(baseline, "ace_count", "ahpvt"))),
-  tibble(label = midlife_factors,      exposure = as.list(midlife_factors),
+  tibble(key = "ace_4plus",       exposure = list("ace_4plus"), confounders = list(baseline)),
+  tibble(key = "ace_count",       exposure = list("ace_count"), confounders = list(baseline)),
+  tibble(key = "ace_4plus_ahpvt", exposure = list("ace_4plus"), confounders = list(c(baseline, "ahpvt"))),
+  tibble(key = "ace_count_ahpvt", exposure = list("ace_count"), confounders = list(c(baseline, "ahpvt"))),
+  tibble(key = "less_educ",       exposure = list("less_educ"), confounders = list(c(baseline, "ace_count", "ahpvt"))),
+  tibble(key = midlife_factors,   exposure = as.list(midlife_factors),
          confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
-  tibble(label = c("Social isolation, Wave VI", "Loneliness, Wave VI"),
-         exposure = as.list(isolation_sensitivity),
+  tibble(key = isolation_sensitivity, exposure = as.list(isolation_sensitivity),
          confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
-  tibble(label = "All midlife factors and education together",
-         exposure = list(c("less_educ", midlife_factors)),
+  tibble(key = "all_factors",     exposure = list(c("less_educ", midlife_factors)),
          confounders = list(c(baseline, "ace_count", "ahpvt")))
 )
 
@@ -105,31 +104,51 @@ rubin <- function(estimates, std_errors) {
 }
 
 # --- Run everything ------------------------------------------------------------
-run_analyses <- function(outcome, keep = function(d) d$has_all_four,
+# outcome   "cog_composite" or "low_cog"
+# group     "All participants" or one race and ethnicity group. Within a group,
+#           race and ethnicity is dropped from the confounders.
+# keep      which respondents to analyse (default: all four TestMyBrain tests)
+run_analyses <- function(outcome, group = "All participants",
+                         keep = function(d) d$has_all_four,
                          extra_confounders = NULL, analyses = analyses_main) {
-  per_imputation <- list()
+  in_group <- function(d) group == "All participants" | d$race_eth == group
 
+  # Skip an analysis if, in this group, a binary risk factor has fewer than
+  # `min_cell` exposed or unexposed people: the estimate would be unstable
+  # and the counts could not be released anyway.
+  d1 <- imputed[[1]][keep(imputed[[1]]) & in_group(imputed[[1]]), ]
+  big_enough <- sapply(analyses$exposure, function(x) {
+    binary <- x[x != "ace_count"]
+    all(sapply(binary, function(v) min(sum(d1[[v]] == 1), sum(d1[[v]] == 0)) >= min_cell))
+  })
+  analyses <- analyses[big_enough, ]
+  if (nrow(analyses) == 0) return(NULL)
+
+  per_imputation <- list()
   for (i in seq_along(imputed)) {
-    message("  ", outcome, ": imputation ", i, " of ", length(imputed))
+    message("  ", outcome, ", ", group, ": imputation ", i, " of ", length(imputed))
     set.seed(seed + i)
     design <- svydesign(ids = ~cluster, strata = ~strata, weights = ~weight,
                         nest = TRUE, data = imputed[[i]])
     boot_design <- as.svrepdesign(design, type = "bootstrap",
                                   replicates = n_bootstrap)
-    boot_design <- subset(boot_design, keep(boot_design$variables))
+    boot_design <- subset(boot_design, keep(boot_design$variables) &
+                                       in_group(boot_design$variables))
 
     for (a in seq_len(nrow(analyses))) {
+      confounders <- c(analyses$confounders[[a]], extra_confounders)
+      if (group != "All participants") confounders <- setdiff(confounders, "race_eth")
       res <- withReplicates(
         boot_design,
         theta = function(w, data) {
           gcomp_estimate(w, data,
                          exposure    = analyses$exposure[[a]],
-                         confounders = c(analyses$confounders[[a]], extra_confounders),
+                         confounders = confounders,
                          outcome     = outcome)
         }
       )
       per_imputation[[length(per_imputation) + 1]] <- tibble(
-        analysis    = analyses$label[a],
+        key         = analyses$key[a],
         imputation  = i,
         statistic   = c("attributable", "coefficient"),
         estimate    = as.numeric(coef(res)),
@@ -138,11 +157,11 @@ run_analyses <- function(outcome, keep = function(d) d$has_all_four,
     }
   }
 
-  joint_labels <- analyses$label[lengths(analyses$exposure) > 1]
+  joint_keys <- analyses$key[lengths(analyses$exposure) > 1]
 
   bind_rows(per_imputation) |>
-    filter(!(analysis %in% joint_labels & statistic == "coefficient")) |>
-    group_by(analysis, statistic) |>
+    filter(!(key %in% joint_keys & statistic == "coefficient")) |>
+    group_by(key, statistic) |>
     summarise(
       pooled_estimate = rubin(estimate, se)[["estimate"]],
       pooled_se       = rubin(estimate, se)[["se"]],
@@ -151,15 +170,20 @@ run_analyses <- function(outcome, keep = function(d) d$has_all_four,
     rename(estimate = pooled_estimate, se = pooled_se) |>
     mutate(lower_95 = estimate - 1.96 * se,
            upper_95 = estimate + 1.96 * se,
-           outcome  = outcome)
+           outcome  = outcome,
+           race_eth = group)
 }
 
+# All participants first, then each race and ethnicity group separately
+groups <- c("All participants", levels(imputed[[1]]$race_eth))
+
 message("Main analysis: attributable mean difference in the composite")
-results_main <- run_analyses("cog_composite")
+results_main <- bind_rows(lapply(groups, function(g) run_analyses("cog_composite", g)))
 
 message("Secondary analysis: PAF for scoring in the lowest 20%")
-results_low  <- run_analyses("low_cog")
+results_low  <- bind_rows(lapply(groups, function(g) run_analyses("low_cog", g)))
 
+# Sensitivity analyses: all participants only
 message("Sensitivity: drop anyone with a TestMyBrain quality flag, adjust for sample")
 results_qc   <- run_analyses("cog_composite",
                              keep = function(d) d$has_all_four & d$any_quality_flag %in% 0,
@@ -171,8 +195,7 @@ message("Sensitivity: measured BP, BMI, LDL and diabetes, Wave V home exam subsa
 # four measured. TODO in the SRW: swap in the Wave V biomarker weight if
 # Add Health provides one for the home exam subsample.
 analyses_exam <- tibble(
-  label       = c("Hypertension (measured)", "Obesity (measured)",
-                  "High LDL > 116 mg/dL (measured)", "Diabetes (measured)"),
+  key         = exam_measures,
   exposure    = as.list(exam_measures),
   confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))
 )

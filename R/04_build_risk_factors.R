@@ -36,11 +36,11 @@ risk <- raw |>
                (H1GI6D == 1) + (H1GI6E == 1),
     race_eth = case_when(
       hispanic == 1                 ~ "Hispanic",
-      n_races >= 2                  ~ "NH Multiracial",
-      H1GI6A == 1                   ~ "NH White",
-      H1GI6B == 1                   ~ "NH Black",
-      H1GI6D == 1                   ~ "NH Asian",
-      H1GI6C == 1 | H1GI6E == 1     ~ "NH AIAN or other"
+      n_races >= 2                  ~ "Non-Hispanic Multiracial",
+      H1GI6A == 1                   ~ "Non-Hispanic White",
+      H1GI6B == 1                   ~ "Non-Hispanic Black",
+      H1GI6D == 1                   ~ "Non-Hispanic Asian",
+      H1GI6C == 1 | H1GI6E == 1     ~ "Non-Hispanic AIAN or other race"
     ),
 
     # --- Childhood socioeconomic position (Wave I) -------------------------

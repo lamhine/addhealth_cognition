@@ -23,6 +23,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | Script | What it does |
 | --- | --- |
 | `config.R` | Paths, survey design variables, number of imputations and bootstrap replicates, small-cell threshold |
+| `R/00_labels.R` | Readable labels and life-course stage for every risk factor (edit here to change wording in tables and plots) |
 | `R/00_helpers.R` | Three small helpers: clean missing codes, "any of these items is yes", suppress small counts |
 | `R/01_load_data.R` | Reads the synthetic file, or reads and merges the SRW files on `AID`; keeps the variables used |
 | `R/02_build_aces.R` | Ten ACE components (Lam-Hine et al. 2023, Appendix B, with the mental-illness item corrected) |
@@ -30,7 +31,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave V survey; home-exam measures for a sensitivity analysis) |
 | `R/05_impute.R` | Multiple imputation (mice, predictive mean matching); ACE count summed after imputation |
 | `R/06_gcomp.R` | G-computation of attributable effects, survey bootstrap SEs, Rubin's rules |
-| `R/07_tables.R` | Table 1 (prevalence, small cells suppressed), Table 2 (estimates), figure |
+| `R/07_tables.R` | Prevalence by race and ethnicity (small cells suppressed), attributable estimates overall and by race and ethnicity, two figures grouped by life-course stage |
 
 ## What the estimates mean
 
@@ -42,6 +43,18 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
   `low_cog`): share of people scoring in the lowest 20% of the composite that is attributable to the factor.
 * **Coefficient**: the adjusted regression coefficient (mean difference for
   `cog_composite`; log-odds for `low_cog`). For the ACE count it is per ACE.
+
+## Race and ethnicity
+
+Every estimate is produced for all participants and separately within each
+race and ethnicity group (Wave I self-report: Hispanic; non-Hispanic White,
+Black, Asian, AIAN or other race, Multiracial). Within a group, race and
+ethnicity is dropped from the confounders. An analysis is skipped in a group
+where a binary risk factor has fewer than `min_cell` exposed or unexposed
+people. The lowest-20% cutoff is set once, for all participants together.
+Sensitivity analyses (quality flags, home exam) are for all participants only.
+
+A full run (20 imputations x 200 bootstraps, 7 groups) takes a few hours.
 
 ## Confounders by exposure
 
@@ -61,7 +74,7 @@ the Wave I test and can affect it.
   No `.rds`, no model objects, no row-level output.
 * `min_cell` (11) suppresses small counts in Table 1. Check every file by eye
   before requesting download.
-* Packages used: dplyr, haven, mice, survey, ggplot2. Check they are installed
+* Packages used: dplyr, tidyr, haven, mice, survey, ggplot2. Check they are installed
   under `X:\` before the first run; request any that are missing.
 
 ## Known issues to check
