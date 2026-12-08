@@ -4,23 +4,23 @@
 # One row per risk factor (or analysis). `key` is the name used in the code;
 # `label` and `stage` are what appear in the output files.
 # Every label has the same form:  Risk factor (how it is measured)
-# Every stage has the same form:  Stage: what (Add Health wave, ages)
+# Every stage (panel) has the same form:  What (Add Health wave, ages)
 # =============================================================================
 
 library(tibble)
 
 stage_order <- c(
-  "Pooled: all risk factors together",
-  "Childhood: adverse experiences before age 18 (Waves I, III and IV)",
-  "Early life: educational attainment (Wave V, ages 33-43)",
-  "Midlife (Wave V, ages 33-43)",
-  "Midlife, measured (Wave V home exam, ages 33-43)",
+  "All risk factors together (ACEs, education, midlife risk factors)",
+  "Adverse childhood experiences (Waves I, III and IV)",
+  "Education (Wave V, ages 33-43)",
+  "Midlife risk factors (Wave V, ages 33-43)",
+  "Midlife risk factors, measured (Wave V home exam, ages 33-43)",
   "Sensitivity: Wave VI measures (ages 39-51)"
 )
 
 variable_labels <- tribble(
   ~key,                ~label,                                                        ~stage,
-  "all_factors",       "All risk factors together (ACEs, education, midlife factors)", stage_order[1],
+  "all_factors",       "Pooled",                                                       stage_order[1],
   "ace_4plus",         "ACEs (4 or more of 10)",                                     stage_order[2],
   "ace_count",         "ACEs (count, 0-10)",                                         stage_order[2],
   "ace_4plus_ahpvt",   "ACEs (4 or more of 10), adjusted for adolescent vocabulary",  stage_order[2],
