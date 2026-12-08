@@ -59,6 +59,9 @@ analyses_main <- bind_rows(
 # confounders names of the adjustment variables
 # outcome     "cog_composite" (continuous) or "low_cog" (binary)
 gcomp_estimate <- function(w, data, exposure, confounders, outcome) {
+  # Rescale the weights to average 1. Estimates do not change, but the
+  # logistic model fails to converge with Add Health weights in the thousands.
+  w <- w / mean(w)
   model_formula <- reformulate(c(exposure, confounders), response = outcome)
 
   if (outcome == "low_cog") {
