@@ -43,6 +43,7 @@ prevalence <- function(v, group) {
   )
 }
 
+# All participants first, then groups in alphabetical order
 groups <- c("All participants", levels(d1$race_eth))
 
 table1 <- expand_grid(key = factors_to_describe, race_eth = groups) |>
@@ -52,7 +53,7 @@ table1 <- expand_grid(key = factors_to_describe, race_eth = groups) |>
   mutate(weighted_pct = ifelse(is.na(n_exposed) | is.na(n_unexposed), NA, weighted_pct)) |>
   add_labels() |>
   mutate(race_eth = factor(race_eth, levels = groups)) |>
-  arrange(stage, label, race_eth) |>
+  arrange(stage, label_order, race_eth) |>
   select(stage, risk_factor = label, race_eth, n_exposed, n_unexposed, weighted_pct)
 
 write.csv(table1, file.path(out_dir, "table1_prevalence_by_race_ethnicity.csv"),
@@ -72,6 +73,7 @@ missing_table <- tibble(key = intersect(factors_to_describe, names(analysis_data
            round(100 * mean(is.na(analysis_data[[key]][analysis_data$has_all_four])), 1)) |>
   ungroup() |>
   add_labels() |>
+  arrange(stage, label_order) |>
   select(stage, risk_factor = label, pct_missing_before_imputation)
 write.csv(missing_table, file.path(out_dir, "table_missing_data.csv"), row.names = FALSE)
 
@@ -90,51 +92,103 @@ table2 <- results |>
   mutate(outcome  = outcome_labels[outcome],
          race_eth = factor(race_eth, levels = groups),
          across(c(estimate, se, lower_95, upper_95), ~ round(.x, 3))) |>
-  arrange(outcome, statistic, stage, label, race_eth) |>
+  arrange(outcome, statistic, stage, label_order, race_eth) |>
   select(outcome, statistic, stage, risk_factor = label, race_eth,
          estimate, se, lower_95, upper_95)
 write.csv(table2, file.path(out_dir, "table2_attributable_effects.csv"),
           row.names = FALSE)
 
 # --- Figures: estimates by life-course stage and race/ethnicity -------------
-# One figure per outcome. Rows are grouped by life-course stage; colours are
-# race and ethnicity groups, with all participants in black. Sensitivity
-# analyses (AHPVT-adjusted ACEs, Wave VI measures) are in Table 2 only.
-plot_keys <- c("ace_4plus", "ace_count", "less_educ", midlife_factors, "all_factors")
+# One figure per outcome. Left column: the pooled estimate (top), childhood
+# and early life. Right column: midlife. Within each risk factor, all
+# participants (black) come first, then each group in alphabetical order.
+# Sensitivity analyses (AHPVT-adjusted ACEs, Wave VI, home exam) are in
+# Table 2 only.
+library(grid)
+
+plot_keys <- c("all_factors", "ace_4plus", "ace_count", "less_educ", midlife_factors)
 
 group_colours <- setNames(
   c("black", "#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02"),
   groups)
+
+# One panel (a small ggplot) per life-course stage
+stage_panel <- function(plot_data, which_stage, x_limits) {
+  d <- plot_data |> filter(stage == which_stage)
+  ggplot(d, aes(x = estimate, y = label, colour = race_eth)) +
+    geom_vline(xintercept = 0, colour = "grey60") +
+    geom_pointrange(aes(xmin = lower_95, xmax = upper_95),
+                    position = position_dodge(width = 0.8), size = 0.2) +
+    scale_y_discrete(labels = function(x) stringr::str_wrap(x, 32)) +
+    scale_colour_manual(values = group_colours, breaks = groups, name = NULL,
+                        drop = FALSE) +
+    coord_cartesian(xlim = x_limits) +
+    labs(title = which_stage, x = NULL, y = NULL) +
+    theme_minimal(base_size = 9) +
+    theme(plot.title = element_text(face = "bold", size = 9),
+          panel.border = element_rect(colour = "grey80", fill = NA),
+          legend.position = "none")
+}
+
+# Stack panels in one column, aligned, with panel heights proportional to
+# the number of risk factors in each stage
+stack_panels <- function(panels, n_rows) {
+  grobs <- lapply(seq_along(panels), function(i) {
+    g <- ggplotGrob(panels[[i]])
+    panel_row <- g$layout$t[g$layout$name == "panel"]
+    g$heights[panel_row] <- unit(n_rows[i], "null")
+    g
+  })
+  do.call(rbind, c(grobs, size = "max"))
+}
 
 make_figure <- function(which_outcome, x_label, file_name) {
   plot_data <- results |>
     filter(outcome == which_outcome, statistic == "attributable",
            key %in% plot_keys) |>
     add_labels() |>
-    mutate(race_eth = factor(race_eth, levels = rev(groups)),
-           label    = factor(label, levels = rev(variable_labels$label)))
+    mutate(race_eth = factor(race_eth, levels = rev(groups)),   # top to bottom
+           label    = reorder(label, -label_order))
+  x_limits <- range(c(plot_data$lower_95, plot_data$upper_95, 0), na.rm = TRUE)
 
-  figure <- ggplot(plot_data, aes(x = estimate, y = label, colour = race_eth)) +
-    geom_vline(xintercept = 0, colour = "grey60") +
-    geom_pointrange(aes(xmin = lower_95, xmax = upper_95),
-                    position = position_dodge(width = 0.75), size = 0.25) +
-    facet_grid(stage ~ ., scales = "free_y", space = "free_y",
-               labeller = label_wrap_gen(width = 18)) +
-    scale_colour_manual(values = group_colours, breaks = groups, name = NULL) +
-    labs(x = x_label, y = NULL) +
-    theme_minimal(base_size = 10) +
-    theme(strip.text.y = element_text(angle = 0, hjust = 0),
-          legend.position = "bottom") +
-    guides(colour = guide_legend(nrow = 2))
+  left_stages  <- stage_order[1:3]
+  right_stages <- stage_order[4]
+  n_rows <- function(st) sapply(st, function(s) n_distinct(plot_data$key[plot_data$stage == s]))
 
-  ggsave(file.path(out_dir, file_name), figure, width = 9, height = 10, dpi = 300)
+  left  <- stack_panels(lapply(left_stages,  function(s) stage_panel(plot_data, s, x_limits)),
+                        n_rows(left_stages))
+  right <- stack_panels(lapply(right_stages, function(s) stage_panel(plot_data, s, x_limits)),
+                        n_rows(right_stages))
+
+  # Shared legend, taken from a full plot
+  legend_plot <- stage_panel(plot_data, right_stages, x_limits) +
+    theme(legend.position = "bottom") +
+    guides(colour = guide_legend(nrow = 1, reverse = FALSE))
+  legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
+
+  png(file.path(out_dir, file_name), width = 12, height = 8, units = "in", res = 300)
+  grid.newpage()
+  pushViewport(viewport(layout = grid.layout(
+    3, 2, heights = unit(c(1, 0.6, 0.5), c("null", "in", "in")))))
+  print_at <- function(g, row, col) {
+    pushViewport(viewport(layout.pos.row = row, layout.pos.col = col))
+    grid.draw(g)
+    popViewport()
+  }
+  print_at(left, 1, 1)
+  print_at(right, 1, 2)
+  pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1:2))
+  grid.text(x_label, gp = gpar(fontsize = 10))
+  popViewport()
+  print_at(legend, 3, 1:2)
+  dev.off()
 }
 
 make_figure("cog_composite",
-            "Attributable mean difference in the TestMyBrain composite (SD units)\nnegative = removing the factor would raise mean cognition",
+            "Attributable mean difference in the TestMyBrain composite (SD units); negative = removing the risk factor would raise mean cognition",
             "figure_attributable_mean_difference.png")
 make_figure("low_cog",
-            "Population attributable fraction: share of people scoring in the lowest 20%\nof the composite attributable to the factor",
+            "Population attributable fraction: share of participants scoring in the lowest 20% of the composite that is attributable to the risk factor",
             "figure_paf_lowest_20pct.png")
 
 message("Wrote tables and figures to ", out_dir, "/")

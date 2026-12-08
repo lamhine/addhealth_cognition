@@ -25,10 +25,13 @@ risk <- raw |>
     strata  = .data[[strata_var]],
 
     # --- Demographics -------------------------------------------------------
-    male   = as.numeric(BIO_SEX4 == 1),
+    # Sex (Wave IV); categories in alphabetical order, Female first
+    sex    = factor(case_when(BIO_SEX4 == 2 ~ "Female", BIO_SEX4 == 1 ~ "Male"),
+                    levels = c("Female", "Male")),
     age_w6 = wave6_year - clean(H6OD1Y),   # approximate; see config.R
 
-    # Race and ethnicity from Wave I self-report. Respondents could mark more
+    # Race and ethnicity from Wave I self-report (groups are kept in
+    # alphabetical order everywhere; Hispanic is the first level). Respondents could mark more
     # than one race; two or more = Multiracial. AIAN and "other" are combined
     # because of small cells.
     hispanic = case_when(H1GI4 == 1 ~ 1, H1GI4 == 0 ~ 0),

@@ -32,7 +32,7 @@
 library(dplyr)
 library(survey)
 
-baseline <- c("age_w6", "male", "race_eth", "parent_college", "log_income")
+baseline <- c("age_w6", "sex", "race_eth", "parent_college", "log_income")
 baseline <- setdiff(baseline, all_missing)   # see 05_impute.R
 
 # --- The list of analyses ----------------------------------------------------
@@ -47,8 +47,11 @@ analyses_main <- bind_rows(
          confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
   tibble(key = isolation_sensitivity, exposure = as.list(isolation_sensitivity),
          confounders = list(c(baseline, "ace_count", "ahpvt", "less_educ"))),
-  tibble(key = "all_factors",     exposure = list(c("less_educ", midlife_factors)),
-         confounders = list(c(baseline, "ace_count", "ahpvt")))
+  # Pooled: every risk factor set to 0 at once, ACEs included. AHPVT is kept
+  # as a confounder of education and the midlife factors, although it may
+  # also carry part of the effect of ACEs.
+  tibble(key = "all_factors",     exposure = list(c("ace_4plus", "less_educ", midlife_factors)),
+         confounders = list(c(baseline, "ahpvt")))
 )
 
 # --- One g-computation estimate for one set of weights -----------------------

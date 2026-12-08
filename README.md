@@ -47,12 +47,17 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 ## Race and ethnicity
 
 Every estimate is produced for all participants and separately within each
-race and ethnicity group (Wave I self-report: Hispanic; non-Hispanic White,
-Black, Asian, AIAN or other race, Multiracial). Within a group, race and
+race and ethnicity group (Wave I self-report: Hispanic; non-Hispanic AIAN or
+other race, Asian, Black, Multiracial, White). Social identity groups are
+always listed in alphabetical order and no group is treated as the default;
+in the models, race and ethnicity and sex are factors with the alphabetically
+first level as the baseline. Within a group, race and
 ethnicity is dropped from the confounders. An analysis is skipped in a group
 where a binary risk factor has fewer than `min_cell` exposed or unexposed
 people. The lowest-20% cutoff is set once, for all participants together.
 Sensitivity analyses (quality flags, home exam) are for all participants only.
+The pooled estimate sets ACEs, less education and every midlife factor to 0
+at once, adjusting for baseline confounders and AHPVT.
 
 A full run (20 imputations x 200 bootstraps, 7 groups) takes a few hours.
 
