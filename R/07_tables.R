@@ -12,6 +12,7 @@ library(dplyr)
 library(tidyr)
 library(survey)
 library(ggplot2)
+library(grid)
 
 dir.create(out_dir, showWarnings = FALSE)
 
@@ -117,20 +118,39 @@ table3 <- expand_grid(v = names(outcome_vars), race_eth = groups) |>
 write.csv(table3, file.path(out_dir, "table3_cognition_by_race_ethnicity.csv"),
           row.names = FALSE)
 
-figure_outcome <- table3 |>
-  filter(measure != outcome_vars[["low_cog"]]) |>
-  mutate(race_eth = factor(race_eth, levels = rev(groups))) |>
-  ggplot(aes(x = mean, y = race_eth, colour = race_eth)) +
-  geom_vline(xintercept = 0, colour = "grey60") +
-  geom_pointrange(aes(xmin = lower_95, xmax = upper_95), size = 0.3) +
-  facet_wrap(~ measure, ncol = 1) +
-  scale_colour_manual(values = group_colours, guide = "none") +
-  labs(x = "Weighted mean (z-score, 95% CI); higher = better performance", y = NULL) +
-  theme_minimal(base_size = 10) +
-  theme(strip.text = element_text(face = "bold", hjust = 0),
-        panel.border = element_rect(colour = "grey80", fill = NA))
-ggsave(file.path(out_dir, "figure_cognition_by_race_ethnicity.png"),
-       figure_outcome, width = 7, height = 9, dpi = 300, bg = "white")
+# Composite on top, the four component tests in a 2 x 2 grid below, all on
+# the same x-axis so they can be compared
+z_rows  <- table3 |> filter(measure != outcome_vars[["low_cog"]])
+x_range <- range(c(z_rows$lower_95, z_rows$upper_95, 0), na.rm = TRUE)
+outcome_panel <- function(measures, n_columns) {
+  table3 |>
+    filter(measure %in% measures) |>
+    mutate(race_eth = factor(race_eth, levels = rev(groups))) |>
+    ggplot(aes(x = mean, y = race_eth, colour = race_eth)) +
+    geom_vline(xintercept = 0, colour = "grey60") +
+    geom_pointrange(aes(xmin = lower_95, xmax = upper_95), size = 0.3) +
+    facet_wrap(~ measure, ncol = n_columns) +
+    coord_cartesian(xlim = x_range) +
+    scale_colour_manual(values = group_colours, guide = "none") +
+    labs(x = NULL, y = NULL) +
+    theme_minimal(base_size = 10) +
+    theme(strip.text = element_text(face = "bold", hjust = 0),
+          panel.border = element_rect(colour = "grey80", fill = NA))
+}
+composite_plot  <- outcome_panel(outcome_vars[["cog_composite"]], 1)
+components_plot <- outcome_panel(outcome_vars[c("z_vpa", "z_dsm", "z_gcpt", "z_bds")], 2)
+
+png(file.path(out_dir, "figure_cognition_by_race_ethnicity.png"),
+    width = 10, height = 9, units = "in", res = 300)
+grid.newpage()
+pushViewport(viewport(layout = grid.layout(
+  3, 1, heights = unit(c(1, 2, 0.4), c("null", "null", "in")))))
+pushViewport(viewport(layout.pos.row = 1)); print(composite_plot, newpage = FALSE); popViewport()
+pushViewport(viewport(layout.pos.row = 2)); print(components_plot, newpage = FALSE); popViewport()
+pushViewport(viewport(layout.pos.row = 3))
+grid.text("Weighted mean z-score (95% CI); higher = better performance", gp = gpar(fontsize = 10))
+popViewport()
+dev.off()
 
 # --- Table 2: attributable effects, overall and by race/ethnicity -----------
 outcome_labels <- c(
@@ -159,7 +179,6 @@ write.csv(table2, file.path(out_dir, "table2_attributable_effects.csv"),
 # participants (black) come first, then each group in alphabetical order.
 # Sensitivity analyses (AHPVT-adjusted ACEs, Wave VI, home exam) are in
 # Table 2 only.
-library(grid)
 
 plot_keys <- c("all_factors", "ace_4plus", "ace_count", "less_educ", midlife_factors)
 
