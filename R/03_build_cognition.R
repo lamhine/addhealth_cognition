@@ -43,7 +43,7 @@ cognition <- raw |>
     cog_composite = (z_vpa + z_dsm + z_gcpt + z_bds) / 4
   )
 
-# "Low performer" indicator for the secondary, PAF-style analysis
+# Indicator for scoring in the lowest 20% of the composite (secondary, PAF-style analysis)
 cutoff <- quantile(cognition$cog_composite, low_cog_cutoff, na.rm = TRUE)
 cognition$low_cog <- as.numeric(cognition$cog_composite <= cutoff)
 

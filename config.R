@@ -39,7 +39,7 @@ strata_var  <- "REGION"    # region
 n_imputations <- 2        # multiple imputations (use 2-3 when testing code)
 n_bootstrap   <- 10       # bootstrap replicate weights per imputation (use 20 when testing)
 seed          <- 20261207
-low_cog_cutoff <- 0.20     # "low performer" = bottom 20% of the composite
+low_cog_cutoff <- 0.20     # people scoring in the lowest 20% of the composite
 
 # Approximate calendar year of the Wave VI interview, used to compute age from
 # birth year. TODO in the SRW: replace with the constructed age file (agew6).

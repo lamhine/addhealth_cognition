@@ -39,7 +39,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
   of the composite. Negative means removing the factor would raise mean
   cognition. For `ACE count`, "nobody had the risk factor" means 0 ACEs.
 * **Population attributable fraction** (`statistic = attributable`, outcome
-  `low_cog`): share of "low performers" (bottom 20%) attributable to the factor.
+  `low_cog`): share of people scoring in the lowest 20% of the composite that is attributable to the factor.
 * **Coefficient**: the adjusted regression coefficient (mean difference for
   `cog_composite`; log-odds for `low_cog`). For the ACE count it is per ACE.
 

@@ -12,7 +12,7 @@
 #   2. predict everyone's cognition as observed, and again with the risk
 #      factor set to 0 ("unexposed") for everyone;
 #   3. take the difference between the two weighted averages.
-# For the binary "low performer" outcome the same steps give a population
+# For the binary outcome (score in the lowest 20%) the same steps give a population
 # attributable fraction: (P(low) - P(low if unexposed)) / P(low).
 #
 # Standard errors: bootstrap replicate weights that respect the survey design
@@ -157,7 +157,7 @@ run_analyses <- function(outcome, keep = function(d) d$has_all_four,
 message("Main analysis: attributable mean difference in the composite")
 results_main <- run_analyses("cog_composite")
 
-message("Secondary analysis: PAF for being a low performer")
+message("Secondary analysis: PAF for scoring in the lowest 20%")
 results_low  <- run_analyses("low_cog")
 
 message("Sensitivity: drop anyone with a TestMyBrain quality flag, adjust for sample")
