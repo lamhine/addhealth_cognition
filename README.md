@@ -31,7 +31,7 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | `R/04_build_risk_factors.R` | Confounders and the Lancet risk factors (Wave V survey; home-exam measures for a sensitivity analysis) |
 | `R/05_impute.R` | Multiple imputation (mice, predictive mean matching); ACE count summed after imputation |
 | `R/06_gcomp.R` | G-computation of attributable effects, survey bootstrap SEs, Rubin's rules |
-| `R/07_tables.R` | Prevalence by race and ethnicity (small cells suppressed), attributable estimates overall and by race and ethnicity, two figures grouped by life-course stage |
+| `R/07_tables.R` | Prevalence by race and ethnicity (small cells suppressed), attributable estimates overall and by race and ethnicity, two figures grouped by life-course stage; mean cognition (composite and each test) and % in the lowest 20% by race and ethnicity |
 
 ## What the estimates mean
 

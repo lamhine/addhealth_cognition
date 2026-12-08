@@ -19,7 +19,8 @@ library(mice)
 analysis_data <- risk |>
   left_join(aces, by = "AID") |>
   left_join(cognition |> select(AID, cog_composite, low_cog, has_all_four,
-                                any_quality_flag, sample_w6),
+                                any_quality_flag, sample_w6,
+                                z_vpa, z_dsm, z_gcpt, z_bds),
             by = "AID") |>
   filter(!is.na(weight), weight > 0,              # took part in Waves I, IV, V, VI
          !is.na(cluster), !is.na(strata)) |>      # design variables needed for SEs
@@ -42,6 +43,7 @@ if (length(all_missing) > 0) {
 # Columns that are carried along but not imputed and not used as predictors
 not_imputed <- c("AID", "weight", "cluster", "strata", "has_all_four",
                  "any_quality_flag", "sample_w6", "cog_composite", "low_cog",
+                 "z_vpa", "z_dsm", "z_gcpt", "z_bds",   # single tests (description only)
                  "in_exam", exam_measures)   # home exam: subsample only
 
 # Set up mice: start from its defaults, then switch off the columns above

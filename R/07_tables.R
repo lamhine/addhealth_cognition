@@ -77,6 +77,61 @@ missing_table <- tibble(key = intersect(factors_to_describe, names(analysis_data
   select(stage, risk_factor = label, pct_missing_before_imputation)
 write.csv(missing_table, file.path(out_dir, "table_missing_data.csv"), row.names = FALSE)
 
+group_colours <- setNames(
+  c("black", "#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02"),
+  groups)
+
+# --- Table 3 and figure: the outcome, overall and by race/ethnicity --------
+# Weighted means (95% CI) of the composite and of each test (z-scores, higher
+# = better), and the weighted percentage scoring in the lowest 20%. Means and
+# percentages only: no distributions, which are closer to individual data.
+outcome_vars <- c(
+  "cog_composite" = "TestMyBrain composite",
+  "z_vpa"         = "Verbal paired associates (accuracy)",
+  "z_dsm"         = "Digit symbol matching (speed, reversed)",
+  "z_gcpt"        = "Gradual-onset continuous performance test (d-prime)",
+  "z_bds"         = "Backward digit span (span)",
+  "low_cog"       = "Lowest 20% of the composite (%)"
+)
+
+outcome_summary <- function(v, group) {
+  design_g <- if (group == "All participants") design1 else
+    subset(design1, race_eth == group)
+  n <- sum(design_g$variables$has_all_four)
+  m <- svymean(reformulate(v), design_g, na.rm = TRUE)
+  ci <- confint(m)
+  scale <- if (v == "low_cog") 100 else 1
+  tibble(measure = outcome_vars[[v]], race_eth = group,
+         n = suppress_small(n, min_cell),
+         mean = round(scale * as.numeric(coef(m)), 2),
+         lower_95 = round(scale * ci[1], 2), upper_95 = round(scale * ci[2], 2))
+}
+
+table3 <- expand_grid(v = names(outcome_vars), race_eth = groups) |>
+  rowwise() |>
+  reframe(outcome_summary(v, race_eth)) |>
+  mutate(across(c(mean, lower_95, upper_95), ~ ifelse(is.na(n), NA, .x)),
+         measure  = factor(measure, levels = outcome_vars),
+         race_eth = factor(race_eth, levels = groups)) |>
+  arrange(measure, race_eth)
+write.csv(table3, file.path(out_dir, "table3_cognition_by_race_ethnicity.csv"),
+          row.names = FALSE)
+
+figure_outcome <- table3 |>
+  filter(measure != outcome_vars[["low_cog"]]) |>
+  mutate(race_eth = factor(race_eth, levels = rev(groups))) |>
+  ggplot(aes(x = mean, y = race_eth, colour = race_eth)) +
+  geom_vline(xintercept = 0, colour = "grey60") +
+  geom_pointrange(aes(xmin = lower_95, xmax = upper_95), size = 0.3) +
+  facet_wrap(~ measure, ncol = 1) +
+  scale_colour_manual(values = group_colours, guide = "none") +
+  labs(x = "Weighted mean (z-score, 95% CI); higher = better performance", y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(strip.text = element_text(face = "bold", hjust = 0),
+        panel.border = element_rect(colour = "grey80", fill = NA))
+ggsave(file.path(out_dir, "figure_cognition_by_race_ethnicity.png"),
+       figure_outcome, width = 7, height = 9, dpi = 300, bg = "white")
+
 # --- Table 2: attributable effects, overall and by race/ethnicity -----------
 outcome_labels <- c(
   "cog_composite" = "Attributable mean difference in the composite (SD units)",
@@ -108,9 +163,6 @@ library(grid)
 
 plot_keys <- c("all_factors", "ace_4plus", "ace_count", "less_educ", midlife_factors)
 
-group_colours <- setNames(
-  c("black", "#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02"),
-  groups)
 
 # One panel (a small ggplot) per life-course stage
 stage_panel <- function(plot_data, which_stage, x_limits) {
