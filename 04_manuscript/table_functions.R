@@ -1,20 +1,21 @@
 # =============================================================================
-# table_functions.R -- small helpers that turn the result CSV files into
-# publication tables (flextable). Used only by paper.qmd.
+# table_functions.R -- number formatting and table layout for the manuscript
+# and supplement. Tables follow the usual manuscript style: Times New Roman,
+# padding 2, captions and notes as Word paragraphs (not inside the table).
 # =============================================================================
 
 library(dplyr)
 library(tidyr)
 library(flextable)
 
-# Numbers for display: fixed decimals, a true minus sign, a dash for
+# Numbers for display: fixed decimals, a true minus sign, an en dash for
 # suppressed or not estimated cells
 fmt <- function(x, digits = 2) {
   out <- formatC(x, format = "f", digits = digits, big.mark = ",")
   out <- sub("^-", "−", out)
   ifelse(is.na(x), "–", out)
 }
-fmt_n <- function(n) ifelse(is.na(n), "<11", formatC(n, format = "d", big.mark = ","))
+fmt_n  <- function(n) ifelse(is.na(n), "<11", formatC(n, format = "d", big.mark = ","))
 fmt_ci <- function(est, lo, hi, digits = 2) {
   ifelse(is.na(est), "–",
          paste0(fmt(est, digits), " (", fmt(lo, digits), ", ", fmt(hi, digits), ")"))
@@ -23,17 +24,24 @@ fmt_ci <- function(est, lo, hi, digits = 2) {
 # Column headings: each group with its unweighted n
 group_headers <- function(characteristics) {
   p <- characteristics |> filter(characteristic == "Participants")
-  # break long names over lines so they fit narrow columns
-  short <- sub("^All participants$", "All\nparticipants", p$group)
-  short <- sub("^Non-Hispanic ", "Non-Hispanic\n", short)
+  short <- sub("^Non-Hispanic ", "Non-Hispanic\n", p$group)
   setNames(paste0(short, "\n(n = ", fmt_n(p$n), ")"), p$group)
 }
 
+# House style for every table
+style_table <- function(ft, size = 10) {
+  ft |>
+    flextable::font(fontname = "Times New Roman", part = "all") |>
+    fontsize(size = size, part = "all") |>
+    padding(padding = 2, part = "all") |>
+    bold(part = "header")
+}
+
 # Long table (one row per row_label x group, a `cell` column) to a flextable
-# with one column per group, rows grouped under `section` headings if given
-# total_width: 6.5 inches for a portrait page, 9 for a landscape page
+# with one column per group, rows grouped under `section` headings if given.
+# Wide tables go on landscape pages: 9 inches across.
 wide_flextable <- function(d, row_label, first_header, headers, section = NULL,
-                           total_width = 6.5) {
+                           total_width = 9) {
   groups <- c("All participants", sort(setdiff(unique(d$group), "All participants")))
   wide <- d |>
     mutate(group = factor(group, levels = groups)) |>
@@ -48,14 +56,13 @@ wide_flextable <- function(d, row_label, first_header, headers, section = NULL,
   } else {
     ft <- flextable(wide)
   }
+  n_groups <- ncol(wide) - length(section) - 1
   ft |>
     set_header_labels(values = c(setNames(first_header, row_label), as.list(headers))) |>
-    fontsize(size = 8, part = "all") |>
-    font(fontname = "Arial", part = "all") |>
     align(j = -1, align = "center", part = "all") |>
+    align(j = 1, align = "left", part = "all") |>
     valign(valign = "bottom", part = "header") |>
-    bold(part = "header") |>
-    padding(padding.left = 2, padding.right = 2, part = "all") |>
-    width(j = 1, width = 0.22 * total_width) |>
-    width(j = -1, width = 0.78 * total_width / (ncol(wide) - length(section) - 1))
+    style_table() |>
+    width(j = 1, width = 0.24 * total_width) |>
+    width(j = -1, width = 0.76 * total_width / n_groups)
 }

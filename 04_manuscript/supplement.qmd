@@ -1,0 +1,263 @@
+---
+format:
+  docx:
+    reference-doc: "/Users/lamhine/GitHub/templates/manuscript-reference.docx"
+    number-sections: false
+params:
+  data_mode: "synthetic"   # render with  -P data_mode:real  for the SRW results
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+
+library(dplyr)
+library(here)
+library(flextable)
+
+# Built only from the aggregate CSV files in results/<data_mode>/
+source(here("R", "00_labels.R"))                   # stage_order
+source(here("04_manuscript", "table_functions.R")) # fmt(), wide_flextable(), ...
+
+results_dir <- here("results", params$data_mode)
+read_result <- function(name) read.csv(file.path(results_dir, name))
+characteristics <- read_result("sample_characteristics.csv")
+prevalence      <- read_result("risk_factor_prevalence.csv")
+cognition       <- read_result("cognition_by_group.csv")
+estimates       <- read_result("attributable_estimates.csv")
+missing_data    <- read_result("missing_data.csv")
+headers <- group_headers(characteristics)
+
+# Estimates (95% CI) for the main risk factors, one column per group
+estimate_table <- function(which_outcome, which_statistic, scale = 1, digits = 2) {
+  estimates |>
+    filter(outcome == which_outcome, statistic == which_statistic,
+           measure_set == "main") |>
+    mutate(cell  = fmt_ci(scale * estimate, scale * lower_95, scale * upper_95, digits),
+           stage = factor(stage, levels = stage_order)) |>
+    arrange(stage, label_order) |>
+    mutate(risk_factor = factor(risk_factor, levels = unique(risk_factor))) |>
+    wide_flextable(row_label = "risk_factor", first_header = "Risk factor (measure)",
+                   headers = headers, section = "stage")
+}
+
+# Two-column table (risk factor, one value) grouped under section headings
+long_flextable <- function(d, section, value_header) {
+  d |>
+    as_grouped_data(groups = section) |>
+    as_flextable(hide_grouplabel = TRUE) |>
+    bold(i = as.formula(paste0("~ !is.na(", section, ")"))) |>
+    set_header_labels(risk_factor = "Risk factor (measure)", value = value_header) |>
+    align(j = 2, align = "center", part = "all") |>
+    style_table(size = 11) |>
+    width(j = 1, width = 4.5) |>
+    width(j = 2, width = 2)
+}
+```
+
+```{r synthetic-warning}
+#| results: asis
+if (params$data_mode == "synthetic") {
+  cat("**SYNTHETIC DATA: these numbers are made up and are not Add Health results.**\n\n")
+}
+```
+
+::: {custom-style="Author"}
+**Supplementary Material**
+
+[Adverse childhood experiences, Lancet Commission dementia risk factors and midlife cognition by race and ethnicity: the National Longitudinal Study of Adolescent to Adult Health]
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S1.** Weighted mean TestMyBrain scores (95% CI) and percentage of participants scoring in the lowest 20% of the composite, overall and by race and ethnicity (values shown in Figure 1).
+:::
+
+```{r tblS1}
+cognition |>
+  mutate(cell = ifelse(measure_key == "low_cog",
+                       fmt_ci(estimate, lower_95, upper_95, digits = 1),
+                       fmt_ci(estimate, lower_95, upper_95, digits = 2)),
+         measure = factor(measure, levels = unique(measure))) |>
+  wide_flextable(row_label = "measure", first_header = "Measure", headers = headers)
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* Test scores are z-scores among all participants; higher scores indicate better performance. The lowest-20% cutoff was set once, among all participants.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S2.** Attributable mean difference in the TestMyBrain composite (SD units, 95% CI), overall and by race and ethnicity (values shown in Figure 2).
+:::
+
+```{r tblS2}
+estimate_table("cog_composite", "attributable")
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* Negative values mean that removing the risk factor would raise mean cognition. – = not estimated because fewer than 11 participants in the group had, or did not have, a risk factor. ACEs = adverse childhood experiences; BMI = body mass index; CES-D-5 = 5-item Center for Epidemiologic Studies Depression Scale; GED = General Educational Development credential.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S3.** Population attributable fraction (%, 95% CI) for scoring in the lowest 20% of the TestMyBrain composite, overall and by race and ethnicity.
+:::
+
+```{r tblS3}
+estimate_table("low_cog", "attributable", scale = 100, digits = 1)
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* The lowest-20% cutoff was set once, among all participants. – = not estimated because fewer than 11 participants in the group had, or did not have, a risk factor.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S4.** Adjusted mean difference in the TestMyBrain composite (SD units, 95% CI) between participants with and without each risk factor, overall and by race and ethnicity.
+:::
+
+```{r tblS4}
+estimate_table("cog_composite", "coefficient")
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* Coefficients from the g-computation outcome models. For the ACE count, the difference is per additional ACE. – = not estimated because fewer than 11 participants in the group had, or did not have, a risk factor.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S5.** Sensitivity analyses among all participants: attributable mean difference in the TestMyBrain composite (SD units, 95% CI).
+:::
+
+```{r tblS5}
+estimates |>
+  filter(group == "All participants", statistic == "attributable",
+         measure_set == "sensitivity", outcome != "low_cog") |>
+  mutate(analysis = case_when(
+           grepl("ahpvt", key) ~ "ACEs adjusted for adolescent vocabulary (AHPVT)",
+           key %in% c("isolated_w6", "lonely_w6") ~ "Social isolation and loneliness at Wave VI (ages 39–51)",
+           TRUE ~ sub("^Sensitivity: ", "", analysis)),
+         analysis = factor(analysis, levels = unique(analysis)),
+         value = fmt_ci(estimate, lower_95, upper_95)) |>
+  arrange(analysis, label_order) |>
+  transmute(analysis = as.character(analysis), risk_factor, value) |>
+  long_flextable(section = "analysis",
+                 value_header = "Attributable mean difference (95% CI)")
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* AHPVT = Add Health Picture Vocabulary Test. Home exam measures are not imputed; that analysis uses home exam participants with all four measures.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S6.** Weighted prevalence (%) of the risk factor measures used in sensitivity analyses, overall and by race and ethnicity.
+:::
+
+```{r tblS6}
+prevalence |>
+  filter(measure_set == "sensitivity") |>
+  mutate(cell = fmt(weighted_pct, 1),
+         stage = factor(stage, levels = stage_order)) |>
+  arrange(stage, label_order) |>
+  mutate(risk_factor = factor(risk_factor, levels = unique(risk_factor))) |>
+  wide_flextable(row_label = "risk_factor", first_header = "Risk factor (measure)",
+                 headers = headers, section = "stage")
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* Home exam measures are not imputed: percentages are among home exam participants with that measure. – = suppressed (fewer than 11).
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Supplementary Table S7.** Missing data before imputation among participants with all four TestMyBrain tests.
+:::
+
+```{r tblS7}
+missing_data |>
+  mutate(stage = factor(stage, levels = stage_order)) |>
+  arrange(stage, label_order) |>
+  transmute(stage = as.character(stage), risk_factor,
+            value = fmt(pct_missing, 1)) |>
+  long_flextable(section = "stage", value_header = "Missing (%, unweighted)")
+```

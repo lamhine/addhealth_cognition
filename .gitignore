@@ -20,6 +20,6 @@ results/**/*.png
 !results/synthetic/*.csv
 
 # Rendered manuscript
-manuscript/*.docx
-manuscript/*_files/
-manuscript/.quarto/
+04_manuscript/*.docx
+04_manuscript/*_files/
+04_manuscript/.quarto/

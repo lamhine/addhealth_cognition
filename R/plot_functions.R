@@ -68,7 +68,10 @@ draw_cognition_figure <- function(cognition) {
 # estimates: rows of attributable_estimates.csv for ONE outcome, statistic
 #            "attributable", main risk factors only
 # Left column: pooled, ACEs, education. Right column: midlife risk factors.
-draw_attributable_figure <- function(estimates, x_label) {
+# new_page = FALSE draws inside the current viewport (e.g. a rotated one).
+# base_size and legend_rows can be made smaller / larger for a small figure.
+draw_attributable_figure <- function(estimates, x_label, new_page = TRUE,
+                                     base_size = 9, legend_rows = 1) {
   groups  <- group_levels(estimates$group)
   colours <- group_colours(groups)
   plot_data <- estimates |>
@@ -88,8 +91,8 @@ draw_attributable_figure <- function(estimates, x_label) {
                           drop = FALSE) +
       coord_cartesian(xlim = x_limits) +
       labs(title = which_stage, x = NULL, y = NULL) +
-      theme_minimal(base_size = 9) +
-      theme(plot.title = element_text(face = "bold", size = 9),
+      theme_minimal(base_size = base_size) +
+      theme(plot.title = element_text(face = "bold", size = base_size),
             panel.border = element_rect(colour = "grey80", fill = NA),
             legend.position = "none")
   }
@@ -111,12 +114,12 @@ draw_attributable_figure <- function(estimates, x_label) {
   # Shared legend, taken from a full plot
   legend_plot <- stage_panel(stage_order[4]) +
     theme(legend.position = "bottom") +
-    guides(colour = guide_legend(nrow = 1))
+    guides(colour = guide_legend(nrow = legend_rows))
   legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
 
-  grid.newpage()
+  if (new_page) grid.newpage()
   pushViewport(viewport(layout = grid.layout(
-    3, 2, heights = unit(c(1, 0.6, 0.5), c("null", "in", "in")))))
+    3, 2, heights = unit(c(1, 0.4, 0.15 + 0.25 * legend_rows), c("null", "in", "in")))))
   draw_at <- function(g, row, col) {
     pushViewport(viewport(layout.pos.row = row, layout.pos.col = col))
     grid.draw(g)
@@ -125,7 +128,7 @@ draw_attributable_figure <- function(estimates, x_label) {
   draw_at(left, 1, 1)
   draw_at(right, 1, 2)
   pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1:2))
-  grid.text(x_label, gp = gpar(fontsize = 10))
+  grid.text(x_label, gp = gpar(fontsize = base_size + 1))
   popViewport()
   draw_at(legend, 3, 1:2)
   popViewport()

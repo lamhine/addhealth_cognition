@@ -1,0 +1,361 @@
+---
+format:
+  docx:
+    reference-doc: "/Users/lamhine/GitHub/templates/manuscript-reference.docx"
+    number-sections: false
+    fig-dpi: 300
+bibliography: references.bib
+csl: "/Users/lamhine/GitHub/templates/american-medical-association.csl"
+link-citations: false
+link-bibliography: false
+params:
+  data_mode: "synthetic"   # render with  -P data_mode:real  for the SRW results
+execute:
+  echo: false
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    dev: "png"
+    dpi: 300
+---
+
+```{r setup}
+#| include: false
+
+library(dplyr)
+library(here)
+library(flextable)
+
+# Everything here is built from the aggregate CSV files in
+# results/<data_mode>/ (downloaded from the SRW after vetting).
+# Nothing here touches individual-level data.
+source(here("R", "00_labels.R"))                   # stage_order
+source(here("R", "plot_functions.R"))              # Figures 1 and 2
+source(here("04_manuscript", "table_functions.R")) # fmt(), wide_flextable(), ...
+
+results_dir <- here("results", params$data_mode)
+read_result <- function(name) read.csv(file.path(results_dir, name))
+run_info        <- read_result("run_info.csv")
+characteristics <- read_result("sample_characteristics.csv")
+prevalence      <- read_result("risk_factor_prevalence.csv")
+cognition       <- read_result("cognition_by_group.csv")
+estimates       <- read_result("attributable_estimates.csv")
+
+setting <- function(s) run_info$value[run_info$setting == s]
+headers <- group_headers(characteristics)
+n_total <- characteristics$n[characteristics$group == "All participants" &
+                             characteristics$characteristic == "Participants"]
+
+repo_url <- "https://github.com/lamhine/addhealth_cognition"
+
+main_word_count <- function(path = here("04_manuscript", "manuscript.qmd")) {
+  lines <- readLines(path)
+  start <- which(grepl("^# Introduction\\s*$", lines))[1]
+  end_candidates <- which(grepl(">Acknowledgments</w:t>", lines, fixed = TRUE))
+  end <- end_candidates[end_candidates > start][1]
+  if (is.na(start) || is.na(end)) return(NA)
+  lines <- lines[(start + 1):(end - 1)]
+  lines <- lines[!grepl("^#", lines)]
+  in_raw <- FALSE
+  keep <- rep(TRUE, length(lines))
+  for (i in seq_along(lines)) {
+    if (grepl("^```\\{=openxml\\}", lines[i])) { in_raw <- TRUE; keep[i] <- FALSE }
+    else if (grepl("^```\\s*$", lines[i]) && in_raw) { in_raw <- FALSE; keep[i] <- FALSE }
+    else if (in_raw) keep[i] <- FALSE
+  }
+  text <- paste(lines[keep], collapse = " ")
+  text <- gsub("\\[@[^\\]]+\\]", "", text)
+  text <- gsub("`r [^`]+`", "X", text)
+  text <- gsub("\\*\\*|\\*|__|_|`", "", text)
+  text <- gsub("\\^[^\\s\\^]+\\^", "", text)
+  text <- gsub("[\\\\(){}\\[\\]]", " ", text)
+  words <- strsplit(trimws(text), "\\s+")[[1]]
+  length(words[nzchar(words)])
+}
+```
+
+```{r synthetic-warning}
+#| results: asis
+if (params$data_mode == "synthetic") {
+  cat("**SYNTHETIC DATA: these numbers are made up and are not Add Health results.**\n\n")
+}
+```
+
+::: {custom-style="Author"}
+**Title:** [Adverse childhood experiences, Lancet Commission dementia risk factors and midlife cognition by race and ethnicity: the National Longitudinal Study of Adolescent to Adult Health]
+
+**Authors:** Tracy Lam-Hine, DrPH, MBA^1^; [Co-authors]
+
+^1^ George Mason University, Department of Global and Community Health\
+[Other affiliations]
+
+**Corresponding author:**\
+Tracy Lam-Hine, DrPH, MBA\
+George Mason University, Department of Global and Community Health\
+4408 Patriot Circle, Fairfax, VA 22032\
+tlamhine\@gmu.edu
+
+**Article type:** [Original Research]
+
+**Short running title:** [Dementia risk factors and midlife cognition in Add Health]
+
+**Word count (main text):** `r main_word_count()`
+
+**Tables:** 2
+
+**Figures:** 2
+
+**Financial support:** [Add Health required acknowledgment and funding statement.]
+
+**Results run:** `r setting("date")`, `r setting("data_mode")` data, `r setting("n_imputations")` imputations, `r setting("n_bootstrap")` bootstrap replicates per imputation.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr><w:suppressLineNumbers/></w:pPr>
+  <w:r><w:br w:type="page"/></w:r>
+</w:p>
+```
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:pStyle w:val="Heading1"/>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r><w:t xml:space="preserve">Abstract</w:t></w:r>
+</w:p>
+```
+::: {custom-style="Author"}
+**INTRODUCTION:** [To write.]
+
+**METHODS:** [To write.]
+
+**RESULTS:** [To write.]
+
+**DISCUSSION:** [To write.]
+
+**Keywords:** adverse childhood experiences; cognition; dementia risk factors; population attributable fraction; g-computation; race and ethnicity
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr><w:suppressLineNumbers/></w:pPr>
+  <w:r><w:br w:type="page"/></w:r>
+</w:p>
+```
+# Introduction
+
+[To write.]
+
+# Methods
+
+## Data source and study population
+
+We used data from the National Longitudinal Study of Adolescent to Adult Health (Add Health). Participants who completed all four TestMyBrain tests at Wave VI (2022–2025, ages 39–51) were included (n = `r fmt_n(n_total)`). [To write.]
+
+## Cognition
+
+The TestMyBrain composite was the mean of four z-scored tests (verbal paired associates, digit symbol matching with median reaction time reversed, gradual-onset continuous performance test and backward digit span), following Stebbins et al.[@stebbins2026] [To write.]
+
+## Risk factors
+
+Adverse childhood experiences (ACEs) were defined from Waves I, III and IV as in Lam-Hine et al.[@lamhine2023] Education and the midlife risk factors identified by the Lancet Commission[@livingston2024] were self-reported at Wave V (ages 33–43). Depressive symptoms were measured with the 5-item CES-D.[@graham2023] [To write.]
+
+## Statistical analysis
+
+We estimated population attributable mean differences in the composite by survey-weighted g-computation, for all participants and within each race and ethnicity group, with `r setting("n_imputations")` multiple imputations, `r setting("n_bootstrap")` survey bootstrap replicates per imputation and Rubin's rules. Race and ethnicity groups are listed in alphabetical order, and no group is treated as the reference. Counts below `r setting("min_cell")` are suppressed. Analyses used R `r sub("R version ([0-9.]+).*", "\\1", setting("R_version"))`. [To write.]
+
+# Results
+
+[To write.]
+
+# Discussion
+
+[To write.]
+
+```{=openxml}
+<w:p>
+  <w:pPr><w:suppressLineNumbers/></w:pPr>
+  <w:r><w:br w:type="page"/></w:r>
+</w:p>
+```
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:pStyle w:val="Heading1"/>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r><w:t xml:space="preserve">Acknowledgments</w:t></w:r>
+</w:p>
+```
+::: {custom-style="Author"}
+**Conflict of Interest Statement:** The authors declare no conflicts of interest.
+
+**Role of Funder:** [To write.]
+
+**Access to Data:** TLH had full access to the Add Health restricted-use data used in this manuscript and takes responsibility for the integrity of the analysis and figures presented.
+
+**Data Sharing Statement:** Add Health restricted-use data are available through a contract with the Carolina Population Center. Analysis code generated for this project is publicly available at `r repo_url`.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr><w:suppressLineNumbers/></w:pPr>
+  <w:r><w:br w:type="page"/></w:r>
+</w:p>
+```
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:pStyle w:val="Heading1"/>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r><w:t xml:space="preserve">References</w:t></w:r>
+</w:p>
+```
+::: {#refs}
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Table 1.** Characteristics of participants who completed all four TestMyBrain tests at Wave VI, overall and by race and ethnicity.
+:::
+
+```{r tbl1}
+table1 <- characteristics |>
+  mutate(
+    level = na_if(level, ""),
+    row = case_when(
+      characteristic == "Participants" ~ "Participants, n (weighted %)",
+      summary == "mean_sd"             ~ paste0(characteristic, ", mean (SD)"),
+      summary == "median_iqr"          ~ paste0(characteristic, ", median (IQR)"),
+      TRUE                             ~ paste0("  ", level)),
+    cell = case_when(
+      summary == "pct"        ~ paste0(fmt_n(n), " (", fmt(estimate, 1), ")"),
+      summary == "mean_sd"    ~ paste0(fmt(estimate, 1), " (", fmt(sd, 1), ")"),
+      summary == "median_iqr" ~ paste0(fmt(estimate, 0), " (", fmt(p25, 0), ", ", fmt(p75, 0), ")")))
+
+# A heading row above the categories of each categorical characteristic
+headings <- table1 |>
+  filter(!is.na(level)) |>
+  distinct(group, characteristic) |>
+  mutate(row = paste0(characteristic, ", n (weighted %)"), cell = "")
+
+bind_rows(headings, table1) |>
+  mutate(order = match(characteristic, unique(characteristics$characteristic)) +
+                 ifelse(is.na(level), 0, 0.5)) |>
+  arrange(order) |>
+  mutate(row = factor(row, levels = unique(row))) |>
+  wide_flextable(row_label = "row", first_header = "Characteristic", headers = headers)
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* n is unweighted; percentages, means, standard deviations, medians and interquartile ranges are weighted with the Wave VI longitudinal survey weight. Confounders were multiply imputed; values are from the first imputed data set. <11 = suppressed (fewer than 11 participants). AHPVT = Add Health Picture Vocabulary Test. AIAN = American Indian or Alaska Native.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+::: {custom-style="Table Caption"}
+**Table 2.** Weighted prevalence (%) of each risk factor, overall and by race and ethnicity.
+:::
+
+```{r tbl2}
+prevalence |>
+  filter(measure_set %in% c("main", "descriptive")) |>
+  mutate(cell = fmt(weighted_pct, 1),
+         stage = factor(stage, levels = stage_order)) |>
+  arrange(stage, label_order) |>
+  mutate(risk_factor = factor(risk_factor, levels = unique(risk_factor))) |>
+  wide_flextable(row_label = "risk_factor", first_header = "Risk factor (measure)",
+                 headers = headers, section = "stage")
+```
+
+::: {custom-style="Image Caption"}
+*Notes:* Weighted percentages among participants with all four TestMyBrain tests, first imputed data set. – = suppressed because fewer than 11 participants had, or did not have, the risk factor. Head injury is described but not included in the attributable estimates. ACEs = adverse childhood experiences; BMI = body mass index; CES-D-5 = 5-item Center for Epidemiologic Studies Depression Scale; GED = General Educational Development credential.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+    <w:sectPr>
+      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:cols w:space="720"/>
+      <w:docGrid w:linePitch="326"/>
+    </w:sectPr>
+  </w:pPr>
+</w:p>
+```
+::: {custom-style="Image Caption"}
+**Figure 1.** Weighted mean TestMyBrain composite and component test scores (z-scores) at Wave VI, overall and by race and ethnicity.
+:::
+
+::: {custom-style="Compact"}
+```{r fig1}
+#| fig-align: left
+#| fig-width: 6.5
+#| fig-height: 5.85
+draw_cognition_figure(cognition)
+```
+:::
+
+::: {custom-style="Image Caption"}
+*Notes:* Points are weighted means and bars are 95% confidence intervals. Test scores were z-scored among all participants; higher scores indicate better performance. Digit symbol matching speed is reversed so that higher is better. Exact values are in Supplementary Table S1.
+:::
+
+```{=openxml}
+<w:p>
+  <w:pPr>
+    <w:suppressLineNumbers/>
+  </w:pPr>
+  <w:r>
+    <w:br w:type="page"/>
+  </w:r>
+</w:p>
+```
+::: {custom-style="Image Caption"}
+**Figure 2.** Attributable mean difference in the TestMyBrain composite for each risk factor, by life-course stage, overall and by race and ethnicity.
+:::
+
+::: {custom-style="Compact"}
+```{r fig2}
+#| fig-align: left
+#| fig-width: 6.5
+#| fig-height: 6.8
+# A landscape figure on a portrait page: drawn turned 90 degrees
+grid.newpage()
+pushViewport(viewport(width = unit(6.8, "in"), height = unit(6.5, "in"), angle = 90))
+draw_attributable_figure(
+  estimates |> filter(outcome == "cog_composite", statistic == "attributable",
+                      measure_set == "main"),
+  x_label = "Attributable mean difference in the TestMyBrain composite (SD units)",
+  new_page = FALSE, base_size = 6.5, legend_rows = 2)
+popViewport()
+```
+:::
+
+::: {custom-style="Image Caption"}
+*Notes:* Points are attributable mean differences (the population mean of the composite minus its mean had no one had the risk factor) in standard deviation units, and bars are 95% confidence intervals from survey bootstrap replicate weights combined across imputations with Rubin's rules. Negative values mean that removing the risk factor would raise mean cognition. The pooled estimate removes ACEs, less education and all midlife risk factors at once. Estimates are not shown for a group where fewer than 11 participants had, or did not have, a risk factor. Exact values are in Supplementary Table S2.
+:::

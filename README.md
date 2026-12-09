@@ -35,8 +35,10 @@ half an hour. With 2 and 10 the whole pipeline runs in under a minute.
 | `R/07_results.R` | Writes the six aggregate result CSV files (small cells suppressed): run information, sample characteristics, risk factor prevalence, cognition by group, attributable estimates, missing data |
 | `R/08_figures.R` | Draws Figures 1 and 2 from those CSV files, so they can be checked in the SRW |
 | `R/plot_functions.R` | The two figure functions, shared by `08_figures.R` and the manuscript |
-| `manuscript/paper.qmd` | Quarto manuscript: Tables 1-2, Figures 1-2 and supplementary tables, built only from the result CSV files |
-| `manuscript/table_functions.R` | Number formatting and the wide table layout used by the manuscript |
+| `04_manuscript/manuscript.qmd` | Manuscript in the usual template (title page, abstract, sections, acknowledgments, references, then Tables 1-2 and Figures 1-2), built only from the result CSV files |
+| `04_manuscript/supplement.qmd` | Supplementary Tables S1-S7 |
+| `04_manuscript/references.bib` | References (entries marked CHECK need completing) |
+| `04_manuscript/table_functions.R` | Number formatting and table layout (Times New Roman, wide tables on landscape pages) |
 
 ## What the estimates mean
 
@@ -125,9 +127,10 @@ CSV files in `results/<data_mode>/`.
 3. On your laptop: put the vetted files in `results/real/` (ignored by git,
    so they never reach GitHub).
 4. Render: in a terminal, from this folder,
-   `quarto render manuscript/paper.qmd -P data_mode:real`
+   `quarto render 04_manuscript/manuscript.qmd -P data_mode:real` and
+   `quarto render 04_manuscript/supplement.qmd -P data_mode:real`
    (or without `-P ...` for the synthetic version, which is marked as fake).
-   The output is `manuscript/paper.docx`.
+   The outputs are `04_manuscript/manuscript.docx` and `supplement.docx`.
 
 After any new SRW run, repeat steps 2-4: the tables and figures update
 themselves. `run_info.csv` records the date, settings and sample size of the
@@ -146,5 +149,7 @@ Supplement: S3 PAF for scoring in the lowest 20%; S4 adjusted mean
 differences (exposed vs unexposed); S5 sensitivity analyses; S6 prevalence of
 the sensitivity measures; S7 missing data.
 
-Needs on the laptop: Quarto (1.6 or later, for the landscape pages) and the R
-packages dplyr, tidyr, ggplot2, gtable, stringr and flextable.
+Needs on the laptop: Quarto, the reference doc and CSL in `~/GitHub/templates/`
+(the `manuscript-templates` repository), and the R packages dplyr, tidyr, here,
+ggplot2, gtable, stringr and flextable. Landscape pages for the wide tables
+use Word section breaks, as in the other manuscripts.
