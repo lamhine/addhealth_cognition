@@ -88,7 +88,7 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
       scale_colour_manual(values = colours, breaks = groups, name = NULL,
                           drop = FALSE, labels = function(x) stringr::str_wrap(x, 18)) +
       coord_cartesian(xlim = x_limits) +
-      labs(title = stringr::str_wrap(which_stage, 45), x = NULL, y = NULL) +
+      labs(title = stringr::str_wrap(which_stage, 42), x = NULL, y = NULL) +
       theme_minimal(base_size = base_size) +
       theme(plot.title = element_text(face = "bold", size = base_size),
             panel.border = element_rect(colour = "grey80", fill = NA),
@@ -106,24 +106,24 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
     })
     do.call(rbind, c(grobs, size = "max"))
   }
-  left  <- stack_panels(stage_order[1:3])
-  right <- stack_panels(stage_order[4])
+  left <- stack_panels(stage_order[1:3])
 
-  # Shared legend, taken from a full plot, in one column on the right
-  # (tight margins and wrapped labels so the plots get the width)
-  legend_plot <- stage_panel(stage_order[4]) +
-    theme(legend.position   = "right",
-          legend.margin     = margin(0, 0, 0, 0),
-          legend.box.spacing = unit(0, "pt"),
-          legend.key.width  = unit(0.8, "lines")) +
-    guides(colour = guide_legend(ncol = 1))
-  legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
-  legend_width <- sum(legend$widths) + unit(6, "pt")
+  # The midlife panel carries the shared legend, in one column on its right.
+  # Letting ggplot place the legend (rather than cutting it out and placing
+  # it ourselves) keeps it tight to the panel in every ggplot2 version.
+  right <- ggplotGrob(
+    stage_panel(stage_order[4]) +
+      theme(legend.position      = "right",
+            legend.margin        = margin(0, 0, 0, 0),
+            legend.box.spacing   = unit(4, "pt"),
+            legend.key.width     = unit(0.8, "lines"),
+            legend.justification = "left") +
+      guides(colour = guide_legend(ncol = 1)))
 
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(
-    2, 3,
-    widths  = unit.c(unit(1, "null"), unit(1, "null"), legend_width),
+    2, 2,
+    widths  = unit(c(1, 1.45), "null"),     # right column also holds the legend
     heights = unit(c(1, 0.4), c("null", "in")))))
   draw_at <- function(g, row, col) {
     pushViewport(viewport(layout.pos.row = row, layout.pos.col = col))
@@ -132,7 +132,6 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
   }
   draw_at(left, 1, 1)
   draw_at(right, 1, 2)
-  draw_at(legend, 1, 3)
   pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1:2))
   grid.text(x_label, gp = gpar(fontsize = base_size + 1))
   popViewport()
