@@ -86,7 +86,7 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
                       position = position_dodge(width = 0.8), size = 0.2) +
       scale_y_discrete(labels = function(x) stringr::str_wrap(x, 32)) +
       scale_colour_manual(values = colours, breaks = groups, name = NULL,
-                          drop = FALSE) +
+                          drop = FALSE, labels = function(x) stringr::str_wrap(x, 18)) +
       coord_cartesian(xlim = x_limits) +
       labs(title = stringr::str_wrap(which_stage, 45), x = NULL, y = NULL) +
       theme_minimal(base_size = base_size) +
@@ -110,11 +110,15 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
   right <- stack_panels(stage_order[4])
 
   # Shared legend, taken from a full plot, in one column on the right
+  # (tight margins and wrapped labels so the plots get the width)
   legend_plot <- stage_panel(stage_order[4]) +
-    theme(legend.position = "right") +
+    theme(legend.position   = "right",
+          legend.margin     = margin(0, 0, 0, 0),
+          legend.box.spacing = unit(0, "pt"),
+          legend.key.width  = unit(0.8, "lines")) +
     guides(colour = guide_legend(ncol = 1))
   legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
-  legend_width <- sum(legend$widths)
+  legend_width <- sum(legend$widths) + unit(6, "pt")
 
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(
