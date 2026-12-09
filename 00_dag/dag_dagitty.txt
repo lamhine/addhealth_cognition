@@ -1,0 +1,139 @@
+dag {
+  race_eth
+  sex
+  birth_year
+  parent_ed
+  aces
+  income_w1
+  ahpvt
+  education
+  adult_ses
+  depression
+  isolation
+  u_mood [latent]
+  smoking
+  alcohol
+  inactivity
+  obesity
+  hypertension
+  diabetes
+  high_ldl
+  cognition [outcome]
+  race_eth -> parent_ed
+  race_eth -> aces
+  race_eth -> income_w1
+  race_eth -> ahpvt
+  race_eth -> education
+  race_eth -> adult_ses
+  race_eth -> depression
+  race_eth -> isolation
+  race_eth -> smoking
+  race_eth -> alcohol
+  race_eth -> inactivity
+  race_eth -> obesity
+  race_eth -> hypertension
+  race_eth -> diabetes
+  race_eth -> high_ldl
+  race_eth -> cognition
+  sex -> aces
+  sex -> ahpvt
+  sex -> education
+  sex -> adult_ses
+  sex -> depression
+  sex -> isolation
+  sex -> smoking
+  sex -> alcohol
+  sex -> inactivity
+  sex -> obesity
+  sex -> hypertension
+  sex -> diabetes
+  sex -> high_ldl
+  sex -> cognition
+  birth_year -> depression
+  birth_year -> isolation
+  birth_year -> smoking
+  birth_year -> alcohol
+  birth_year -> inactivity
+  birth_year -> obesity
+  birth_year -> hypertension
+  birth_year -> diabetes
+  birth_year -> high_ldl
+  birth_year -> cognition
+  parent_ed -> aces
+  parent_ed -> income_w1
+  parent_ed -> ahpvt
+  parent_ed -> education
+  parent_ed -> adult_ses
+  parent_ed -> cognition
+  aces -> income_w1
+  aces -> ahpvt
+  aces -> education
+  aces -> adult_ses
+  aces -> depression
+  aces -> isolation
+  aces -> smoking
+  aces -> alcohol
+  aces -> inactivity
+  aces -> obesity
+  aces -> hypertension
+  aces -> diabetes
+  aces -> high_ldl
+  aces -> cognition
+  income_w1 -> ahpvt
+  income_w1 -> education
+  income_w1 -> cognition
+  ahpvt -> education
+  ahpvt -> adult_ses
+  ahpvt -> cognition
+  education -> adult_ses
+  education -> depression
+  education -> isolation
+  education -> smoking
+  education -> alcohol
+  education -> inactivity
+  education -> obesity
+  education -> hypertension
+  education -> diabetes
+  education -> high_ldl
+  education -> cognition
+  adult_ses -> depression
+  adult_ses -> isolation
+  adult_ses -> smoking
+  adult_ses -> alcohol
+  adult_ses -> inactivity
+  adult_ses -> obesity
+  adult_ses -> hypertension
+  adult_ses -> diabetes
+  adult_ses -> high_ldl
+  adult_ses -> cognition
+  u_mood -> depression
+  u_mood -> isolation
+  depression -> smoking
+  depression -> alcohol
+  depression -> inactivity
+  depression -> obesity
+  isolation -> smoking
+  isolation -> alcohol
+  isolation -> inactivity
+  inactivity -> obesity
+  inactivity -> hypertension
+  inactivity -> diabetes
+  inactivity -> high_ldl
+  alcohol -> obesity
+  alcohol -> hypertension
+  smoking -> hypertension
+  smoking -> diabetes
+  obesity -> hypertension
+  obesity -> diabetes
+  obesity -> high_ldl
+  depression -> cognition
+  isolation -> cognition
+  smoking -> cognition
+  alcohol -> cognition
+  inactivity -> cognition
+  obesity -> cognition
+  hypertension -> cognition
+  diabetes -> cognition
+  high_ldl -> cognition
+}
+

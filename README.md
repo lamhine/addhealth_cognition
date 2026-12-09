@@ -22,6 +22,7 @@ addhealth_cognition/
 ├── run_all.R                # Runs 02_scripts/01-08 in order
 ├── CLAUDE.md                # Project rules (SRW, small cells, ordering, language)
 ├── _quarto.yml              # Renders the manuscript and supplement
+├── 00_dag/                  # Causal diagram and the adjustment sets it implies (draft)
 ├── 02_scripts/              # Analysis pipeline (runs in the SRW)
 ├── 03_results/
 │   ├── synthetic/           # Result CSVs from the synthetic data (committed)
