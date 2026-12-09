@@ -18,11 +18,11 @@ library(dplyr)
 library(here)
 library(flextable)
 
-# Built only from the aggregate CSV files in results/<data_mode>/
-source(here("R", "00_labels.R"))                   # stage_order
+# Built only from the aggregate CSV files in 03_results/<data_mode>/
+source(here("02_scripts", "labels.R"))             # stage_order
 source(here("04_manuscript", "table_functions.R")) # fmt(), wide_flextable(), ...
 
-results_dir <- here("results", params$data_mode)
+results_dir <- here("03_results", params$data_mode)
 read_result <- function(name) read.csv(file.path(results_dir, name))
 characteristics <- read_result("sample_characteristics.csv")
 prevalence      <- read_result("risk_factor_prevalence.csv")
@@ -72,17 +72,7 @@ if (params$data_mode == "synthetic") {
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakPortrait"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
 **Supplementary Table S1.** Weighted mean TestMyBrain scores (95% CI) and percentage of participants scoring in the lowest 20% of the composite, overall and by race and ethnicity (values shown in Figure 1).
@@ -168,17 +158,7 @@ estimate_table("cog_composite", "coefficient")
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakLandscape"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
 **Supplementary Table S5.** Sensitivity analyses among all participants: attributable mean difference in the TestMyBrain composite (SD units, 95% CI).
@@ -205,17 +185,7 @@ estimates |>
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakPortrait"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
 **Supplementary Table S6.** Weighted prevalence (%) of the risk factor measures used in sensitivity analyses, overall and by race and ethnicity.
@@ -237,17 +207,7 @@ prevalence |>
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakLandscape"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
 **Supplementary Table S7.** Missing data before imputation among participants with all four TestMyBrain tests.

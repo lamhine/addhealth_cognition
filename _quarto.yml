@@ -1,0 +1,10 @@
+project:
+  # Render both documents with:  quarto render            (synthetic results)
+  #                              quarto render -P data_mode:real
+  render:
+    - 04_manuscript/manuscript.qmd
+    - 04_manuscript/supplement.qmd
+  # Turn the marked pages (wide tables, Figure 2) into landscape pages;
+  # see 04_manuscript/docx_landscape_sections.R
+  post-render:
+    - 04_manuscript/docx_landscape_sections.R

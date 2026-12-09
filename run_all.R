@@ -6,13 +6,13 @@
 # =============================================================================
 
 source("config.R")
-source("R/00_helpers.R")
-source("R/00_labels.R")
-source("R/01_load_data.R")        # -> raw
-source("R/02_build_aces.R")       # -> aces
-source("R/03_build_cognition.R")  # -> cognition
-source("R/04_build_risk_factors.R") # -> risk
-source("R/05_impute.R")           # -> imputed
-source("R/06_gcomp.R")            # -> results
-source("R/07_results.R")          # -> results/<data_mode>/*.csv
-source("R/08_figures.R")          # -> results/<data_mode>/*.png (to check)
+source("02_scripts/helpers.R")
+source("02_scripts/labels.R")
+source("02_scripts/01_load_data.R")        # -> raw
+source("02_scripts/02_build_aces.R")       # -> aces
+source("02_scripts/03_build_cognition.R")  # -> cognition
+source("02_scripts/04_build_risk_factors.R") # -> risk
+source("02_scripts/05_impute.R")           # -> imputed
+source("02_scripts/06_gcomp.R")            # -> results
+source("02_scripts/07_results.R")          # -> 03_results/<data_mode>/*.csv
+source("02_scripts/08_figures.R")          # -> 03_results/<data_mode>/*.png (to check)

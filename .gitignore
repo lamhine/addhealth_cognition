@@ -7,19 +7,30 @@
 *.dta
 *.sav
 *.csv
-.Rhistory
-.Rproj.user/
-output/
 
-# Results: real results never go in git (they come out of the SRW by vetted
+# Results: real results never go in git (they leave the SRW by vetted
 # download only). The synthetic result CSVs are kept so the manuscript
 # renders straight after cloning.
-results/real/
-results/**/*.png
-!results/synthetic/
-!results/synthetic/*.csv
+03_results/real/
+03_results/**/*.png
+!03_results/synthetic/
+!03_results/synthetic/*.csv
 
-# Rendered manuscript
+# Rendered manuscript and figures
 04_manuscript/*.docx
+04_manuscript/figures/
 04_manuscript/*_files/
-04_manuscript/.quarto/
+.quarto/
+
+# R, RStudio and macOS clutter
+.Rhistory
+.Rapp.history
+.Rproj.user/
+Rplots.pdf
+.DS_Store
+
+# Old output folders from before the 2026-12-09 reorganization
+/output/
+/results/
+/manuscript/
+/R/

@@ -28,13 +28,13 @@ library(here)
 library(flextable)
 
 # Everything here is built from the aggregate CSV files in
-# results/<data_mode>/ (downloaded from the SRW after vetting).
+# 03_results/<data_mode>/ (downloaded from the SRW after vetting).
 # Nothing here touches individual-level data.
-source(here("R", "00_labels.R"))                   # stage_order
-source(here("R", "plot_functions.R"))              # Figures 1 and 2
+source(here("02_scripts", "labels.R"))             # stage_order
+source(here("02_scripts", "plot_functions.R"))     # Figures 1 and 2
 source(here("04_manuscript", "table_functions.R")) # fmt(), wide_flextable(), ...
 
-results_dir <- here("results", params$data_mode)
+results_dir <- here("03_results", params$data_mode)
 read_result <- function(name) read.csv(file.path(results_dir, name))
 run_info        <- read_result("run_info.csv")
 characteristics <- read_result("sample_characteristics.csv")
@@ -48,6 +48,17 @@ n_total <- characteristics$n[characteristics$group == "All participants" &
                              characteristics$characteristic == "Participants"]
 
 repo_url <- "https://github.com/lamhine/addhealth_cognition"
+
+# Figures are drawn to 300 dpi PNG files in 04_manuscript/figures/ and then
+# placed in the document at their true size, so they stay sharp in Word.
+save_figure <- function(file_name, width, height, drawing) {
+  dir.create(here("04_manuscript", "figures"), showWarnings = FALSE)
+  path <- here("04_manuscript", "figures", file_name)
+  png(path, width = width, height = height, units = "in", res = 300)
+  drawing            # the drawing happens here, on the PNG device
+  dev.off()
+  knitr::include_graphics(path, dpi = 300)
+}
 
 main_word_count <- function(path = here("04_manuscript", "manuscript.qmd")) {
   lines <- readLines(path)
@@ -218,17 +229,7 @@ We estimated population attributable mean differences in the composite by survey
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakPortrait"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
 **Table 1.** Characteristics of participants who completed all four TestMyBrain tests at Wave VI, overall and by race and ethnicity.
@@ -296,17 +297,7 @@ prevalence |>
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-    <w:sectPr>
-      <w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/>
-      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>
-      <w:cols w:space="720"/>
-      <w:docGrid w:linePitch="326"/>
-    </w:sectPr>
-  </w:pPr>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakLandscape"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Image Caption"}
 **Figure 1.** Weighted mean TestMyBrain composite and component test scores (z-scores) at Wave VI, overall and by race and ethnicity.
@@ -314,10 +305,8 @@ prevalence |>
 
 ::: {custom-style="Compact"}
 ```{r fig1}
-#| fig-align: left
-#| fig-width: 6.5
-#| fig-height: 5.85
-draw_cognition_figure(cognition)
+#| results: asis
+save_figure("figure1.png", width = 6.5, height = 5.85, draw_cognition_figure(cognition))
 ```
 :::
 
@@ -326,14 +315,7 @@ draw_cognition_figure(cognition)
 :::
 
 ```{=openxml}
-<w:p>
-  <w:pPr>
-    <w:suppressLineNumbers/>
-  </w:pPr>
-  <w:r>
-    <w:br w:type="page"/>
-  </w:r>
-</w:p>
+<w:p><w:pPr><w:pStyle w:val="SectionBreakPortrait"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Image Caption"}
 **Figure 2.** Attributable mean difference in the TestMyBrain composite for each risk factor, by life-course stage, overall and by race and ethnicity.
@@ -341,21 +323,19 @@ draw_cognition_figure(cognition)
 
 ::: {custom-style="Compact"}
 ```{r fig2}
-#| fig-align: left
-#| fig-width: 6.5
-#| fig-height: 6.8
-# A landscape figure on a portrait page: drawn turned 90 degrees
-grid.newpage()
-pushViewport(viewport(width = unit(6.8, "in"), height = unit(6.5, "in"), angle = 90))
-draw_attributable_figure(
+#| results: asis
+save_figure("figure2.png", width = 9, height = 4.6, draw_attributable_figure(
   estimates |> filter(outcome == "cog_composite", statistic == "attributable",
                       measure_set == "main"),
   x_label = "Attributable mean difference in the TestMyBrain composite (SD units)",
-  new_page = FALSE, base_size = 6.5, legend_rows = 2)
-popViewport()
+  base_size = 8))
 ```
 :::
 
 ::: {custom-style="Image Caption"}
-*Notes:* Points are attributable mean differences (the population mean of the composite minus its mean had no one had the risk factor) in standard deviation units, and bars are 95% confidence intervals from survey bootstrap replicate weights combined across imputations with Rubin's rules. Negative values mean that removing the risk factor would raise mean cognition. The pooled estimate removes ACEs, less education and all midlife risk factors at once. Estimates are not shown for a group where fewer than 11 participants had, or did not have, a risk factor. Exact values are in Supplementary Table S2.
+*Notes:* Points are attributable mean differences in SD units (the population mean of the composite minus its mean had no one had the risk factor); bars are 95% confidence intervals. Negative values mean that removing the risk factor would raise mean cognition. The pooled estimate removes ACEs, less education and all midlife risk factors at once. Estimates are not shown where fewer than 11 participants in a group had, or did not have, a risk factor. Exact values are in Supplementary Table S2.
 :::
+
+```{=openxml}
+<w:p><w:pPr><w:pStyle w:val="SectionFinalLandscape"/><w:suppressLineNumbers/></w:pPr></w:p>
+```

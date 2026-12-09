@@ -1,5 +1,5 @@
 # =============================================================================
-# 00_labels.R -- readable labels and life-course stages for tables and plots
+# labels.R -- readable labels and life-course stages for tables and plots
 #
 # One row per risk factor (or analysis). `key` is the name used in the code;
 # `label` and `stage` are what appear in the output files.

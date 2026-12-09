@@ -2,11 +2,11 @@
 # 08_figures.R -- draw the two main figures from the result CSV files
 #
 # The manuscript draws the same figures with the same functions
-# (R/plot_functions.R). They are drawn here too so they can be checked in the
+# (02_scripts/plot_functions.R). They are drawn here too so they can be checked in the
 # SRW before the CSV files are downloaded.
 # =============================================================================
 
-source("R/plot_functions.R")
+source("02_scripts/plot_functions.R")
 
 cognition_csv    <- read.csv(file.path(out_dir, "cognition_by_group.csv"))
 attributable_csv <- read.csv(file.path(out_dir, "attributable_estimates.csv"))

@@ -36,7 +36,7 @@ baseline <- c("age_w6", "sex", "race_eth", "parent_college", "log_income")
 baseline <- setdiff(baseline, all_missing)   # see 05_impute.R
 
 # --- The list of analyses ----------------------------------------------------
-# `key` links each analysis to its readable label in R/00_labels.R.
+# `key` links each analysis to its readable label in 02_scripts/labels.R.
 analyses_main <- bind_rows(
   tibble(key = "ace_4plus",       exposure = list("ace_4plus"), confounders = list(baseline)),
   tibble(key = "ace_count",       exposure = list("ace_count"), confounders = list(baseline)),

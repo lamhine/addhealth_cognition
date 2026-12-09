@@ -1,5 +1,5 @@
 # =============================================================================
-# 00_helpers.R -- three small functions used by the other scripts
+# helpers.R -- three small functions used by the other scripts
 # =============================================================================
 
 # Turn Add Health missing-value codes into NA and return a plain number.

@@ -2,10 +2,10 @@
 # plot_functions.R -- the two main figures, drawn from the results CSV files
 #
 # Used in two places, so the figures are always identical:
-#   * R/08_figures.R, in the SRW, to check the figures before download
+#   * 02_scripts/08_figures.R, in the SRW, to check the figures before download
 #   * manuscript/paper.qmd, on a laptop, from the downloaded CSV files
 # Each function draws on the current graphics device (a PNG file, or a
-# figure chunk in the manuscript). Needs `stage_order` from R/00_labels.R.
+# figure chunk in the manuscript). Needs `stage_order` from 02_scripts/labels.R.
 # =============================================================================
 
 library(dplyr)
@@ -42,7 +42,7 @@ draw_cognition_figure <- function(cognition) {
       geom_vline(xintercept = 0, colour = "grey60") +
       geom_pointrange(aes(xmin = lower_95, xmax = upper_95), size = 0.3,
                       na.rm = TRUE) +
-      facet_wrap(~ measure, ncol = n_columns) +
+      facet_wrap(~ measure, ncol = n_columns, labeller = label_wrap_gen(width = 35)) +
       coord_cartesian(xlim = x_range) +
       scale_colour_manual(values = colours, guide = "none") +
       labs(x = NULL, y = NULL) +
@@ -68,10 +68,8 @@ draw_cognition_figure <- function(cognition) {
 # estimates: rows of attributable_estimates.csv for ONE outcome, statistic
 #            "attributable", main risk factors only
 # Left column: pooled, ACEs, education. Right column: midlife risk factors.
-# new_page = FALSE draws inside the current viewport (e.g. a rotated one).
-# base_size and legend_rows can be made smaller / larger for a small figure.
-draw_attributable_figure <- function(estimates, x_label, new_page = TRUE,
-                                     base_size = 9, legend_rows = 1) {
+# base_size and legend_rows can be changed for a smaller or larger figure.
+draw_attributable_figure <- function(estimates, x_label, base_size = 9, legend_rows = 1) {
   groups  <- group_levels(estimates$group)
   colours <- group_colours(groups)
   plot_data <- estimates |>
@@ -117,7 +115,7 @@ draw_attributable_figure <- function(estimates, x_label, new_page = TRUE,
     guides(colour = guide_legend(nrow = legend_rows))
   legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
 
-  if (new_page) grid.newpage()
+  grid.newpage()
   pushViewport(viewport(layout = grid.layout(
     3, 2, heights = unit(c(1, 0.4, 0.15 + 0.25 * legend_rows), c("null", "in", "in")))))
   draw_at <- function(g, row, col) {

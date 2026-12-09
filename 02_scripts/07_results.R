@@ -12,7 +12,7 @@
 # manuscript rounds them for display.
 # Before requesting download from the SRW, check every file by eye.
 #
-# Files written to results/<data_mode>/:
+# Files written to 03_results/<data_mode>/:
 #   run_info.csv                 date, settings and sample size of this run
 #   sample_characteristics.csv   Table 1
 #   risk_factor_prevalence.csv   Table 2 (and supplement)
