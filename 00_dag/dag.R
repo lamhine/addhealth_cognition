@@ -27,7 +27,7 @@ library(ggplot2)
 # measured: FALSE = not measured, so it can never be adjusted for
 nodes <- tibble::tribble(
   ~node,        ~label,                                        ~period,             ~measured,
-  "race_eth",   "Race and ethnicity\n(structural racism)",     "Before birth",      TRUE,
+  "race_eth",   "Exposure to structural racism\n(race and ethnicity as marker)", "Context", TRUE,
   "sex",        "Sex",                                         "Before birth",      TRUE,
   "birth_year", "Birth year (age)",                            "Before birth",      TRUE,
   "parent_ed",  "Parent education",                            "Before birth",      TRUE,
@@ -57,6 +57,11 @@ arrow_rows <- function(from, to, why) tidyr::expand_grid(from = from, to = to) |
 
 arrows <- bind_rows(
   # Structural racism, sex and parent education shape everything after them
+  # Race and ethnicity is not drawn as a cause. It stands in for exposure to
+  # structural racism (segregation, policing and incarceration, labour-market
+  # and school discrimination, biased testing), which shapes everything below.
+  # No counterfactual on race is implied: in g-computation it is held at its
+  # observed value, and results are also reported within each group.
   arrow_rows("race_eth",  c("parent_ed", "aces", "income_w1", "ahpvt", "education",
                             "adult_ses", midlife, "cognition"),
              "Structural racism shapes exposures, resources and measured cognition"),
@@ -64,6 +69,12 @@ arrows <- bind_rows(
              "Sex/gender differences in exposure, opportunity and test performance"),
   arrow_rows("birth_year", c(midlife, "cognition"),
              "Age at Wave V and Wave VI"),
+  # Cohort and period effects within the 1974-83 birth cohorts: secular trends
+  # in family disruption, incarceration and income (ACEs, Wave I income),
+  # college access, and labour markets at entry (education, adult SES).
+  # No arrow into AHPVT: the score is age-standardized.
+  arrow_rows("birth_year", c("aces", "income_w1", "education", "adult_ses"),
+             "Cohort and period effects"),
   arrow_rows("parent_ed", c("aces", "income_w1", "ahpvt", "education", "adult_ses", "cognition"),
              "Family SES before the child's birth"),
 
@@ -235,6 +246,7 @@ draw_panel <- function(pos, edges, title, dashed_nodes = character(0)) {
                                fill = node %in% dashed_nodes),
                size = 2.6, label.size = 0.3, lineheight = 0.9, show.legend = FALSE) +
     scale_fill_manual(values = c(`FALSE` = "white", `TRUE` = "grey85")) +
+    scale_y_continuous(expand = expansion(add = 0.45)) +
     coord_cartesian(clip = "off") +
     labs(title = title, x = NULL, y = NULL) +
     theme_void(base_size = 9) +
@@ -245,7 +257,8 @@ draw_panel <- function(pos, edges, title, dashed_nodes = character(0)) {
 # Panel A: the life course
 pos_a <- tibble::tribble(
   ~node,       ~label,                                                        ~x,  ~y,
-  "baseline",  "Race and ethnicity\n(structural racism),\nsex, birth year,\nparent education", 0, 0,
+  "context",   "Exposure to\nstructural racism\n(race and ethnicity\nas marker)", 0, 1.2,
+  "baseline",  "Sex, birth year,\nparent education",                          0, -1.2,
   "aces",      "ACEs",                                                         1.6, 1.2,
   "income_w1", "Household income\n(Wave I)",                                   1.6, -1.2,
   "ahpvt",     "Adolescent\nvocabulary (AHPVT)",                               3.2, 0,
@@ -256,6 +269,8 @@ pos_a <- tibble::tribble(
 )
 edges_a <- tibble::tribble(
   ~from,       ~to,
+  "context",   "aces",      "context",  "income_w1", "context",  "ahpvt",
+  "context",   "baseline",
   "baseline",  "aces",      "baseline", "income_w1", "baseline", "ahpvt",
   "aces",      "income_w1", "aces",     "ahpvt",     "aces",     "education",
   "aces",      "adult_ses", "aces",     "midlife",
@@ -265,7 +280,7 @@ edges_a <- tibble::tribble(
   "adult_ses", "midlife",   "midlife",  "cognition"
 )
 panel_a <- draw_panel(pos_a, edges_a,
-  "A. Life course. Not drawn, to keep the figure readable: baseline factors, ACEs, Wave I income,\nAHPVT, education and adult SES also have arrows into every later box and into cognition.")
+  "A. Life course, simplified: every box also has arrows into every later box and into cognition.\nThe arrow from structural racism into the lower-left box is into parent education only.")
 
 # Panel B: among the midlife factors (all measured at the Wave V interview)
 pos_b <- tibble::tribble(

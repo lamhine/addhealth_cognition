@@ -59,6 +59,10 @@ dag {
   birth_year -> diabetes
   birth_year -> high_ldl
   birth_year -> cognition
+  birth_year -> aces
+  birth_year -> income_w1
+  birth_year -> education
+  birth_year -> adult_ses
   parent_ed -> aces
   parent_ed -> income_w1
   parent_ed -> ahpvt

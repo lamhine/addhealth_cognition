@@ -42,9 +42,24 @@ Each of these changes an adjustment set, so they are the arrows to review.
    * Alcohol → obesity, hypertension.
    * Smoking → hypertension, diabetes.
    * Obesity → hypertension, diabetes, high cholesterol.
-5. **Race and ethnicity** stands for structural racism and the exposures it
-   shapes. It is not a biological cause. Estimates are also made within each
-   group.
+5. **Exposure to structural racism, with race and ethnicity as its marker.**
+   Race and ethnicity is not drawn as a cause. It stands in for exposure to
+   structural racism (segregation, policing and incarceration, school and
+   labour-market discrimination, biased testing), which shapes ACEs, family
+   resources, education, adult SES, the midlife factors and measured
+   cognition. No counterfactual on race and ethnicity is implied: the
+   g-computation intervenes only on the risk factor and holds race and
+   ethnicity at its observed value. Results are also reported within each
+   group. Proposed change to the code: build the "All participants" estimate
+   from the within-group models (predict within each group, then average over
+   everyone with the survey weights), so race and ethnicity enters only as a
+   stratifier and the overall estimate does not assume the same effect in
+   every group.
+6. **Birth year → ACEs, Wave I income, education, adult SES.** Even within the
+   1974–83 birth cohorts there are cohort and period effects: secular trends
+   in family disruption, incarceration and income, college access, and labour
+   markets at entry. Birth year (age) is therefore a confounder for every
+   exposure. No arrow into AHPVT, because the score is age-standardized.
 
 ## Adjustment sets the DAG implies (total effect of each exposure)
 
@@ -55,8 +70,8 @@ exposure.
 
 | Exposure | Minimal adjustment set | Current set valid? | Missing from current code |
 | --- | --- | --- | --- |
-| ACEs | race and ethnicity, sex, parent education | **No**: includes Wave I income (a mediator) | (remove income) |
-| Less education | race and ethnicity, sex, parent education, ACEs, Wave I income, AHPVT | Yes | |
+| ACEs | race and ethnicity, sex, birth year, parent education | **No**: includes Wave I income (a mediator) | (remove income) |
+| Less education | race and ethnicity, sex, birth year, parent education, ACEs, Wave I income, AHPVT | Yes | |
 | Depressive symptoms | baseline, ACEs, education, adult SES, isolation | No | adult SES, isolation |
 | Social isolation | baseline, ACEs, education, adult SES, depression | No | adult SES, depression |
 | Smoking | baseline, ACEs, education, adult SES, depression, isolation | No | adult SES, depression, isolation |
@@ -73,6 +88,9 @@ exposure.
 
 * **ACEs:** drop Wave I income from the primary model; keep it as a
   sensitivity analysis.
+* **Race and ethnicity:** build the "All participants" estimate from the
+  within-group models instead of one model with a race and ethnicity main
+  effect (see assumption 5).
 * **Midlife factors:** add Wave V adult SES (new variables H5EC2 and H5EC6 in
   `01_load_data.R` and `04_build_risk_factors.R`, and in the synthetic data
   generator), and give each factor its own list of upstream midlife factors
