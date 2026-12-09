@@ -67,9 +67,9 @@ draw_cognition_figure <- function(cognition) {
 # --- Figure 2: attributable estimates by life-course stage -------------------
 # estimates: rows of attributable_estimates.csv for ONE outcome, statistic
 #            "attributable", main risk factors only
-# Left column: pooled, ACEs, education. Right column: midlife risk factors.
-# base_size and legend_rows can be changed for a smaller or larger figure.
-draw_attributable_figure <- function(estimates, x_label, base_size = 9, legend_rows = 1) {
+# Left column: pooled, ACEs, education. Middle column: midlife risk factors.
+# Legend on the right. base_size changes the text size.
+draw_attributable_figure <- function(estimates, x_label, base_size = 9) {
   groups  <- group_levels(estimates$group)
   colours <- group_colours(groups)
   plot_data <- estimates |>
@@ -88,7 +88,7 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9, legend_r
       scale_colour_manual(values = colours, breaks = groups, name = NULL,
                           drop = FALSE) +
       coord_cartesian(xlim = x_limits) +
-      labs(title = which_stage, x = NULL, y = NULL) +
+      labs(title = stringr::str_wrap(which_stage, 45), x = NULL, y = NULL) +
       theme_minimal(base_size = base_size) +
       theme(plot.title = element_text(face = "bold", size = base_size),
             panel.border = element_rect(colour = "grey80", fill = NA),
@@ -109,15 +109,18 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9, legend_r
   left  <- stack_panels(stage_order[1:3])
   right <- stack_panels(stage_order[4])
 
-  # Shared legend, taken from a full plot
+  # Shared legend, taken from a full plot, in one column on the right
   legend_plot <- stage_panel(stage_order[4]) +
-    theme(legend.position = "bottom") +
-    guides(colour = guide_legend(nrow = legend_rows))
+    theme(legend.position = "right") +
+    guides(colour = guide_legend(ncol = 1))
   legend <- gtable::gtable_filter(ggplotGrob(legend_plot), "guide-box")
+  legend_width <- sum(legend$widths)
 
   grid.newpage()
   pushViewport(viewport(layout = grid.layout(
-    3, 2, heights = unit(c(1, 0.4, 0.15 + 0.25 * legend_rows), c("null", "in", "in")))))
+    2, 3,
+    widths  = unit.c(unit(1, "null"), unit(1, "null"), legend_width),
+    heights = unit(c(1, 0.4), c("null", "in")))))
   draw_at <- function(g, row, col) {
     pushViewport(viewport(layout.pos.row = row, layout.pos.col = col))
     grid.draw(g)
@@ -125,9 +128,9 @@ draw_attributable_figure <- function(estimates, x_label, base_size = 9, legend_r
   }
   draw_at(left, 1, 1)
   draw_at(right, 1, 2)
+  draw_at(legend, 1, 3)
   pushViewport(viewport(layout.pos.row = 2, layout.pos.col = 1:2))
   grid.text(x_label, gp = gpar(fontsize = base_size + 1))
   popViewport()
-  draw_at(legend, 3, 1:2)
   popViewport()
 }
