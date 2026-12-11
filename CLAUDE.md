@@ -43,3 +43,7 @@
   `supplement.qmd`, `references.bib`, `~/GitHub/templates/manuscript-reference.docx`
   and the AMA CSL. Tables and figures are built only from the CSVs in
   `03_results/<data_mode>/`; no table repeats a figure's data.
+- Active voice for everything we did ("We coded...", "We estimated...");
+  passive voice only for work by others (e.g. the Add Health investigators).
+- Methods give about one sentence per variable coding, detailed enough that
+  readers do not need the supplement.
