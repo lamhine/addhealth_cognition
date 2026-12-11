@@ -88,7 +88,7 @@ cognition |>
 ```
 
 ::: {custom-style="Image Caption"}
-*Notes:* Test scores are z-scores among all participants; higher scores indicate better performance. The lowest-20% cutoff was set once, among all participants.
+*Notes:* Test scores are z-scores among all participants; higher scores indicate better performance. We set the lowest-20% cutoff once, among all participants.
 :::
 
 ```{=openxml}
@@ -132,7 +132,7 @@ estimate_table("low_cog", "attributable", scale = 100, digits = 1)
 ```
 
 ::: {custom-style="Image Caption"}
-*Notes:* The lowest-20% cutoff was set once, among all participants. – = not estimated because fewer than 11 participants in the group had, or did not have, a risk factor.
+*Notes:* We set the lowest-20% cutoff once, among all participants. – = not estimated because fewer than 11 participants in the group had, or did not have, a risk factor.
 :::
 
 ```{=openxml}
@@ -181,14 +181,14 @@ estimates |>
 ```
 
 ::: {custom-style="Image Caption"}
-*Notes:* AHPVT = Add Health Picture Vocabulary Test. Home exam measures are not imputed; that analysis uses home exam participants with all four measures.
+*Notes:* AHPVT = Add Health Picture Vocabulary Test. We did not impute home exam measures; that analysis uses home exam participants with all four measures.
 :::
 
 ```{=openxml}
 <w:p><w:pPr><w:pStyle w:val="SectionBreakPortrait"/><w:suppressLineNumbers/></w:pPr></w:p>
 ```
 ::: {custom-style="Table Caption"}
-**Supplementary Table S6.** Weighted prevalence (%) of the risk factor measures used in sensitivity analyses, overall and by race and ethnicity.
+**Supplementary Table S6.** Weighted prevalence (%) of the risk factor measures we used in sensitivity analyses, overall and by race and ethnicity.
 :::
 
 ```{r tblS6}
@@ -203,7 +203,7 @@ prevalence |>
 ```
 
 ::: {custom-style="Image Caption"}
-*Notes:* Home exam measures are not imputed: percentages are among home exam participants with that measure. – = suppressed (fewer than 11).
+*Notes:* We did not impute home exam measures: percentages are among home exam participants with that measure. – = suppressed (fewer than 11).
 :::
 
 ```{=openxml}
